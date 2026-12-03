@@ -1,16 +1,9 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" shape-rendering="crispEdges">
-  <rect width="32" height="32" fill="#000080"/>
-  <rect x="0.5" y="0.5" width="31" height="31" fill="none" stroke="#c0c0c0"/>
-  <g fill="#ffffff">
-    <rect x="10" y="4" width="12" height="3"/>
-    <rect x="7" y="7" width="6" height="3"/>
-    <rect x="19" y="7" width="6" height="3"/>
-    <rect x="4" y="10" width="6" height="6"/>
-    <rect x="22" y="10" width="6" height="6"/>
-    <rect x="4" y="16" width="24" height="3"/>
-    <rect x="4" y="19" width="6" height="6"/>
-    <rect x="22" y="19" width="6" height="6"/>
-    <rect x="4" y="25" width="6" height="3"/>
-    <rect x="22" y="25" width="6" height="3"/>
-  </g>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <title>Argya Vityasy</title>
+  <rect width="64" height="64" fill="#5b2a86"/>
+  <rect x="2" y="2" width="60" height="60" fill="none" stroke="#ffd23f" stroke-width="2"/>
+  <path d="M32 8 L39.8 25.2 L58.5 27.2 L44.4 39.9 L48.6 58.4 L32 48.6 L15.4 58.4 L19.6 39.9 L5.5 27.2 L24.2 25.2 Z" fill="#ff2e88" transform="translate(2.5 2.5)"/>
+  <path d="M32 8 L39.8 25.2 L58.5 27.2 L44.4 39.9 L48.6 58.4 L32 48.6 L15.4 58.4 L19.6 39.9 L5.5 27.2 L24.2 25.2 Z" fill="#ffd23f" stroke="#1a1a1a" stroke-width="1.5" stroke-linejoin="round"/>
+  <circle cx="50" cy="14" r="3" fill="#8bd450"/>
+  <circle cx="13" cy="50" r="2.5" fill="#fff4d6"/>
 </svg>

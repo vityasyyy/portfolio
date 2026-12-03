@@ -1,8 +1,10 @@
 # portfolio
 
-Source for https://vityasy.me — a single hand-written page with zero JavaScript,
-zero trackers, and zero third-party runtime requests. Built to `dist/` and
-deployed to Cloudflare Pages with Wrangler.
+Source for https://vityasy.me: a single hand-written page with zero JavaScript,
+zero trackers, and zero third-party runtime requests. The visual direction is a
+lean GeoCities/Yahoo!-directory homepage: cream confetti paper, silver bevels,
+colored section bars, and a left link rail. Built to `dist/` and deployed to
+Cloudflare Pages with Wrangler.
 
 ## Local commands
 
@@ -19,13 +21,57 @@ downloaded after the build and before validation.
 
 ## Layout
 
-- `index.html`, `404.html`, `styles.css` — the site.
-- `assets/fonts/` — self-hosted Silkscreen 400/700 and its OFL license.
-- `assets/favicon.svg`, `assets/favicon-32.png`, `assets/og.png` — icons and social card.
-- `tools/og.html` — source for the 1200×630 OG card. Not deployed.
-- `tools/check-links.py` — dependency-free link and policy checker used by `make validate`.
-- `_headers` — CSP and cache headers, applied by Cloudflare Pages.
-- `dist/` — build output. Gitignored.
+- `index.html`, `404.html`, `styles.css`: the site.
+- `assets/fonts/`: self-hosted Comic Neue 400/700 and its OFL license.
+- `assets/favicon.svg`, `assets/favicon-32.png`, `assets/og.png`: icons and social card.
+- `tools/og.html`: source for the 1200×630 OG card. Not deployed.
+- `tools/favicon.html`: 256px render source for the 32px favicon. Not deployed.
+- `tools/check-links.py`: dependency-free link and policy checker used by `make validate`.
+- `_headers`: CSP and cache headers, applied by Cloudflare Pages.
+- `dist/`: build output. Gitignored.
+
+## Design
+
+### Type
+
+Comic Sans MS / Comic Sans is used when installed. Everywhere else the page
+falls back to self-hosted Comic Neue 400/700, declared with `local()` before the
+woff2 so macOS and Windows use the installed font. Both weights are preloaded.
+Small metadata and code use Courier New. There is no other font and no pixel
+typeface.
+
+### Palette
+
+| Token | Value | Use |
+|---|---|---|
+| Cream | `#fff4d6` | Page, confetti tile |
+| Paper | `#ffffff` | Panels, cards |
+| Sand | `#f6e7c8` | Work cards |
+| Silver | `#d9d9d9` | Bevels, buttons |
+| Ink | `#1a1a1a` | Body text, borders |
+| Muted | `#5a4a3a` | Metadata |
+| Link | `#0000ee` | Links |
+| Visited | `#6a1b9a` | Visited links |
+| Hover | `#c2185b` | White-on-magenta hover |
+| Purple | `#5b2a86` | Header, Work title bar |
+| Teal | `#007c7c` | Experience title bar |
+| Orange | `#ff7a00` | About title bar |
+| Magenta | `#ff2e88` | Accents, name shadow, pattern |
+| Deep magenta | `#d6006e` | Contact title bar |
+| Yellow | `#ffd23f` | Name, status strip, labels |
+| Lime | `#8bd450` | Confetti, rainbow rule |
+
+Body copy is 17–18px; section titles are 28px; metadata is 12–13px Courier.
+Hover uses `#c2185b` rather than the brighter accent magenta so white text keeps
+4.5:1 contrast.
+
+### Layout
+
+Desktop gets a 200px left rail with SECTIONS and ELSEWHERE. Below 860px the
+sections become a compact `Jump to` strip under the hero, and the elsewhere
+links move below Contact. The work grid is two columns until 700px, then one.
+The header carries a CSS confetti pattern and a thick rainbow rule. Tags are
+plain labels; only real links and the three hero CTAs are interactive.
 
 ## Deploy
 
@@ -68,21 +114,33 @@ locally, run `make cv` after `make build`.
 
 ## Assets
 
-Fonts are Silkscreen from Fontsource, licensed under the SIL Open Font License
-1.1 (`assets/fonts/OFL.txt`). Preload only the 400 weight.
-
-Regenerate the social card after changing its source:
+Fonts are Comic Neue from Fontsource, licensed under the SIL Open Font License
+1.1 (`assets/fonts/OFL.txt`). Both the 400 and 700 weights are preloaded; the
+site total stays under the Lighthouse 100 KB budget. Regenerate the social card
+after changing its source:
 
 ```sh
 python3 -m http.server 8000 &
 "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" \
-  --headless --disable-gpu --hide-scrollbars --virtual-time-budget=2000 \
-  --screenshot=assets/og.png --window-size=1200,630 \
+  --headless=new --disable-gpu --hide-scrollbars --virtual-time-budget=5000 \
+  --force-device-scale-factor=1 --screenshot=assets/og.png \
+  --window-size=1200,630 \
   http://127.0.0.1:8000/tools/og.html
 ```
 
-Regenerate the 32px favicon from `assets/favicon.svg` with the same Chrome
-screenshot command at `--window-size=32,32`, then verify it is a 32×32 PNG.
+Regenerate the 32px favicon from the committed render wrapper, then verify it is
+a 32×32 PNG:
+
+```sh
+python3 -m http.server 8000 &
+"/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" \
+  --headless=new --disable-gpu --hide-scrollbars --virtual-time-budget=2000 \
+  --force-device-scale-factor=1 --screenshot=/tmp/favicon-256.png \
+  --window-size=256,256 \
+  http://127.0.0.1:8000/tools/favicon.html
+sips -z 32 32 /tmp/favicon-256.png --out assets/favicon-32.png
+sips -g pixelWidth -g pixelHeight assets/favicon-32.png
+```
 
 ## Security
 

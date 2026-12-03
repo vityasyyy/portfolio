@@ -5,19 +5,19 @@
   <title>OG card source</title>
   <style>
     @font-face {
-      font-family: "Silkscreen";
+      font-family: "Comic OG";
       font-style: normal;
       font-weight: 400;
       font-display: block;
-      src: url("../assets/fonts/silkscreen-latin-400-normal.woff2") format("woff2");
+      src: url("../assets/fonts/comic-neue-latin-400-normal.woff2") format("woff2");
     }
 
     @font-face {
-      font-family: "Silkscreen";
+      font-family: "Comic OG";
       font-style: normal;
       font-weight: 700;
       font-display: block;
-      src: url("../assets/fonts/silkscreen-latin-700-normal.woff2") format("woff2");
+      src: url("../assets/fonts/comic-neue-latin-700-normal.woff2") format("woff2");
     }
 
     * { box-sizing: border-box; }
@@ -26,152 +26,122 @@
       width: 1200px;
       height: 630px;
       margin: 0;
-      padding: 28px;
+      padding: 26px;
       overflow: hidden;
-      background: #f0f0f0;
-      color: #111;
-      font-family: Verdana, Geneva, Tahoma, sans-serif;
+      background-color: #fff4d6;
+      background-image:
+        radial-gradient(circle at 8px 12px, #ffd9e6 4px, transparent 4.8px),
+        radial-gradient(circle at 38px 42px, #c9ecec 3px, transparent 3.8px),
+        radial-gradient(circle at 56px 8px, #ffe9a8 2.6px, transparent 3.2px),
+        radial-gradient(circle at 18px 56px, #e7d7f5 2.6px, transparent 3.2px);
+      background-size: 72px 72px, 88px 88px, 60px 60px, 96px 96px;
+      color: #1a1a1a;
+      font-family: "Comic OG", "Comic Sans MS", cursive;
     }
 
     .window {
+      display: flex;
+      flex-direction: column;
       height: 100%;
-      border: 1px solid #808080;
-      background: #c0c0c0;
-      box-shadow: inset 1px 1px 0 #fff, inset -1px -1px 0 #555;
+      padding: 3px;
+      border: 2px solid;
+      border-color: #fff #7a7a7a #7a7a7a #fff;
+      background: #d9d9d9;
+      box-shadow: 6px 6px 0 #c9b99a;
     }
 
     .titlebar {
       display: flex;
       align-items: center;
-      justify-content: space-between;
-      height: 34px;
-      padding: 0 10px;
-      background: #000080;
-      color: #fff;
-      font-family: "Silkscreen", "Courier New", monospace;
-      font-size: 13px;
+      height: 40px;
+      padding: 0 12px;
+      border: 1px solid #1a1a1a;
+      background: #5b2a86;
+      color: #ffd23f;
+      font-size: 21px;
       font-weight: 700;
-      letter-spacing: 0.06em;
-    }
-
-    .controls { display: flex; gap: 4px; }
-
-    .controls span {
-      width: 14px;
-      height: 14px;
-      border: 1px solid;
-      border-color: #fff #555 #555 #fff;
-      background: #c0c0c0;
     }
 
     .hero {
-      height: calc(100% - 34px);
-      padding: 48px 52px 36px;
-      background-color: #000080;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 30px 42px 24px;
+      background-color: #5b2a86;
       background-image:
-        radial-gradient(circle at 12% 24%, rgba(255, 255, 255, 0.9) 1.5px, transparent 2px),
-        radial-gradient(circle at 66% 12%, rgba(192, 192, 192, 0.75) 1.5px, transparent 2px),
-        radial-gradient(circle at 38% 72%, rgba(255, 255, 255, 0.55) 1.5px, transparent 2px),
-        radial-gradient(circle at 88% 58%, rgba(192, 192, 192, 0.65) 1.5px, transparent 2px),
-        radial-gradient(circle at 22% 86%, rgba(255, 255, 255, 0.45) 1.5px, transparent 2px),
-        radial-gradient(circle at 54% 42%, rgba(192, 192, 192, 0.5) 1.5px, transparent 2px),
-        radial-gradient(circle at 94% 28%, rgba(255, 255, 255, 0.7) 1.5px, transparent 2px);
-      background-size: 211px 167px, 173px 131px, 149px 193px, 263px 211px, 191px 149px, 227px 181px, 157px 223px;
+        radial-gradient(circle at 24px 20px, #ffd23f 2.6px, transparent 3.2px),
+        radial-gradient(circle at 70px 54px, #ff2e88 2.4px, transparent 3px),
+        radial-gradient(circle at 44px 86px, #8bd450 2.2px, transparent 2.8px),
+        radial-gradient(circle at 96px 30px, #fff 2px, transparent 2.6px);
+      background-size: 120px 120px, 132px 132px, 156px 156px, 84px 84px;
       color: #fff;
     }
 
-    .kicker {
-      margin: 0 0 18px;
-      color: #c0c0c0;
-      font-family: "Courier New", monospace;
-      font-size: 17px;
-      letter-spacing: 0.1em;
-    }
-
-    .kicker::before { content: "> "; }
-
     h1 {
-      margin: 0 0 16px;
-      font-family: "Silkscreen", "Courier New", monospace;
-      font-size: 76px;
-      font-weight: 400;
-      line-height: 1;
-      text-shadow: 6px 6px 0 #555;
+      margin: 0 0 6px;
+      color: #ffd23f;
+      font-size: 68px;
+      font-weight: 700;
+      line-height: 1.05;
+      text-shadow: 4px 4px 0 #ff2e88;
     }
 
     .role {
-      margin: 0 0 26px;
-      color: #c0c0c0;
-      font-family: "Silkscreen", "Courier New", monospace;
-      font-size: 16px;
-      letter-spacing: 0.16em;
-    }
-
-    .lede {
-      max-width: 860px;
-      margin: 0;
-      font-size: 25px;
-      line-height: 1.5;
-    }
-
-    .bottom {
-      display: flex;
-      align-items: center;
-      gap: 18px;
-      margin-top: 38px;
-      font-family: "Courier New", monospace;
-      font-size: 17px;
+      margin: 0 0 20px;
       color: #fff;
-    }
-
-    .online {
-      display: flex;
-      align-items: center;
-      gap: 7px;
-      font-family: "Silkscreen", "Courier New", monospace;
-      font-size: 12px;
-      letter-spacing: 0.08em;
-    }
-
-    .led {
-      width: 10px;
-      height: 10px;
-      background: #b4ff39;
-      box-shadow: 0 0 8px rgba(180, 255, 57, 0.7);
-    }
-
-    .badge {
-      padding: 4px 8px;
-      border: 2px solid;
-      border-color: #fff #555 #555 #fff;
-      background: #c0c0c0;
-      color: #111;
-      font-family: "Silkscreen", "Courier New", monospace;
-      font-size: 10px;
+      font-size: 23px;
+      font-weight: 700;
       letter-spacing: 0.04em;
     }
 
-    .url { margin-left: auto; color: #c0c0c0; }
+    .lede {
+      max-width: 900px;
+      margin: 0 0 14px;
+      font-size: 25px;
+      line-height: 1.45;
+    }
+
+    .meta {
+      margin: 0;
+      color: #ffe9a8;
+      font-family: "Courier New", monospace;
+      font-size: 18px;
+    }
+
+    .rainbow {
+      height: 10px;
+      border-top: 2px solid #1a1a1a;
+      border-bottom: 2px solid #1a1a1a;
+      background: linear-gradient(to right, #ff2e88 0 20%, #ffd23f 20% 40%, #8bd450 40% 60%, #007c7c 60% 80%, #5b2a86 80% 100%);
+    }
+
+    .status {
+      margin: 0;
+      padding: 10px 16px;
+      border: 1px solid #1a1a1a;
+      border-top: 0;
+      background: #ffd23f;
+      color: #1a1a1a;
+      font-family: "Courier New", monospace;
+      font-size: 16px;
+      line-height: 1.4;
+    }
   </style>
 </head>
 <body>
   <div class="window">
     <div class="titlebar">
-      <span>~/vityasy.me</span>
-      <span class="controls" aria-hidden="true"><span></span><span></span><span></span></span>
+      <span>vityasy.me</span>
     </div>
     <div class="hero">
-      <p class="kicker">whoami</p>
       <h1>ARGYA VITYASY</h1>
       <p class="role">BACKEND &amp; PLATFORM ENGINEER</p>
       <p class="lede">I build backend systems and the platforms they run on. Go services, Kubernetes, and the observability that keeps both honest.</p>
-      <div class="bottom">
-        <span class="online"><span class="led"></span> ONLINE</span>
-        <span class="badge">0 KB JS</span>
-        <span class="badge">NO TRACKERS</span>
-        <span class="url">vityasy.me</span>
-      </div>
+      <p class="meta">Jakarta, Indonesia · CS @ UGM '27 · currently at Xendit</p>
     </div>
+    <div class="rainbow"></div>
+    <p class="status"><b>CURRENTLY:</b> Software Engineer Intern @ Xendit · <b>WRITING:</b> Kubernetes config drift thesis · <b>LISTENING:</b> prog rock</p>
   </div>
 </body>
 </html>
