@@ -34,6 +34,8 @@ jobs:
 
       - name: Lighthouse
         run: make lighthouse
+        env:
+          LIGHTHOUSE_CONFIG: lighthouserc.ci.json
 
       - name: Upload Lighthouse report
         if: always()

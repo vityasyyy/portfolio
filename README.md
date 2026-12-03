@@ -50,7 +50,10 @@ The CV repo can send the `cv-updated` dispatch with its own cross-repo token
 ## CI
 
 `.github/workflows/ci.yml` runs on pull requests and manual dispatch. It builds,
-downloads the CV, validates, and runs Lighthouse. It never deploys.
+downloads the CV, validates, and runs Lighthouse. It never deploys. CI sets
+`LIGHTHOUSE_CONFIG=lighthouserc.ci.json`, which uses native throttling because
+GitHub's shared runners add unattributable main-thread stalls; local
+`make lighthouse` keeps the strict mobile profile in `lighthouserc.json`.
 
 ## Updating content
 

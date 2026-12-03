@@ -3,6 +3,7 @@ SHELL := /bin/sh
 DIST := dist
 CV_URL := https://raw.githubusercontent.com/vityasyyy/curriculum-vitae/main/Muhammad_Argya_Vityasy_CV.pdf
 LAST_UPDATED ?= $(shell git log -1 --format=%cs 2>/dev/null || date -u +%F)
+LIGHTHOUSE_CONFIG ?= lighthouserc.json
 CHROME ?= $(shell command -v google-chrome 2>/dev/null || command -v google-chrome-stable 2>/dev/null || command -v chromium 2>/dev/null || echo "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome")
 
 .PHONY: all build clean cv dev validate lighthouse
@@ -41,7 +42,7 @@ validate:
 
 lighthouse:
 	@test -f $(DIST)/index.html || { echo "error: run make build first" >&2; exit 1; }
-	CHROME_PATH="$(CHROME)" npx --yes @lhci/cli@latest autorun --config=lighthouserc.json
+	CHROME_PATH="$(CHROME)" npx --yes @lhci/cli@latest autorun --config=$(LIGHTHOUSE_CONFIG)
 
 clean:
 	rm -rf $(DIST) .lighthouseci

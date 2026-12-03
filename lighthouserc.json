@@ -5,8 +5,7 @@
       "url": ["http://localhost/"],
       "numberOfRuns": 1,
       "settings": {
-        "chromeFlags": "--headless --no-sandbox --disable-gpu --disable-dev-shm-usage",
-        "disableFullPageScreenshot": true
+        "chromeFlags": "--headless --no-sandbox --disable-gpu --disable-dev-shm-usage"
       }
     },
     "assert": {
