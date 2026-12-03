@@ -396,16 +396,12 @@ main {
 }
 
 .status {
-  display: inline-block;
-  margin-left: 6px;
-  padding: 1px 5px;
-  border: 1px solid var(--ink);
-  background: var(--yellow);
-  color: var(--ink);
+  margin-left: 4px;
+  color: var(--muted);
   font-family: var(--font-mono);
   font-size: 12px;
+  font-style: italic;
   font-weight: 400;
-  vertical-align: middle;
   white-space: nowrap;
 }
 
