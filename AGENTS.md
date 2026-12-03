@@ -21,26 +21,45 @@ Validation order locally: `make build && make cv && make validate`.
   bundler, and no runtime dependencies.
 - No external runtime requests: no CDN, web fonts, analytics, cookies, or
   embeds. Assets are self-hosted.
-- Do not invent content or metrics. Xendit is title-only. Keep the copy in
-  `index.html` factual.
-- Palette: page `#f0f0f0`, panels `#ffffff`/`#c0c0c0`, text `#111`, muted
-  `#555`, links `#0000ee`/visited `#551a8b`/hover white on `#000080`, focus
-  magenta `#ff00aa`, ONLINE LED lime `#b4ff39`, chrome navy `#000080`.
-- Headings, nav, labels, and badges use Silkscreen. Body uses Verdana. Meta and
-  code use Courier New. Do not add another font.
+- Do not invent content or metrics. Xendit is title-only. No phone. Keep the
+  copy in `index.html` factual.
+- Visual direction is GeoCities/Yahoo!-directory: cream confetti page, white
+  and sand panels, chunky silver/white/gray bevels, colored section bars, hard
+  offset shadows. No modern rounded cards or soft shadows.
+- Palette: page `#fff4d6`; panels `#ffffff`, `#f6e7c8`, `#d9d9d9`; ink
+  `#1a1a1a`; muted `#5a4a3a`; links `#0000ee`, visited `#6a1b9a`, hover white
+  on `#c2185b`; purple `#5b2a86`; teal `#007c7c`; orange `#ff7a00`; magenta
+  `#ff2e88`; deep magenta bar `#d6006e`; yellow `#ffd23f`; lime `#8bd450`.
+  Hover uses the deeper magenta so white text keeps 4.5:1 contrast.
+- Comic Sans MS / Comic Sans are used when installed; the self-hosted fallback
+  is Comic Neue 400/700 declared with `local()` before the woff2. Metadata and
+  code use Courier New. Do not add another font, and do not reintroduce pixel
+  typefaces.
+- Section title bars: Work purple, Experience teal, About orange, Contact deep
+  magenta. Tags are plain labels, not beveled buttons. Only real links are
+  interactive; never add `tabindex` to non-interactive elements, except
+  `tabindex="-1"` on the `<main>` skip target (a focus target, not a tab stop).
+- Desktop has a 200px left rail with SECTIONS and ELSEWHERE. Below 860px the
+  sections become a compact `Jump to` strip under the hero and the elsewhere
+  links move after Contact. Keep the DOM order `jump → main → elsewhere`.
 - The CSP in `_headers` is strict. Any inline style or script breaks it, and
   `make validate` fails on both.
 - `LAST_UPDATED` is a build placeholder. Keep it in `index.html`, `404.html`,
   and `sitemap.xml`; the build replaces it with the last commit date.
-- `assets/og.png` is generated from `tools/og.html`; `tools/` is not deployed.
+- `assets/og-2026.png` is generated from `tools/og.html`; the favicon PNG is
+  generated from `tools/favicon.html` over `assets/favicon-2026.svg`. `tools/`
+  is not deployed.
 
 ## Gotchas
 
-- The link check validates `dist/`; `html-validate` runs on the source. Build first.
+- The link check validates `dist/`; `html-validate` runs on the source. Build
+  first.
 - `dist/cv.pdf` is required for the `/cv.pdf` link check. Run `make cv` after a
   build, or let CI download it.
 - Lighthouse is strict: all four categories 1.0, LCP ≤ 1500 ms, CLS ≤ 0.01,
   TBT ≤ 50 ms, total bytes ≤ 100 KB. Do not loosen the budgets to fix a page.
+  Both Comic Neue weights are preloaded; recheck CLS and total bytes if you add
+  assets.
 - `_headers` is only honored by Cloudflare Pages. Local servers will not send
   the CSP. HSTS stays apex-only; do not add `includeSubDomains` or `preload`
   because the zone has a wildcard tunnel record.
