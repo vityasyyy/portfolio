@@ -47,6 +47,10 @@ Validation order locally: `make build && make cv && make validate`.
 - `ci.yml` validates pull requests and manual runs; only `deploy.yml` deploys,
   and only from `main`. CI and deploy set `LIGHTHOUSE_CONFIG=lighthouserc.ci.json`
   for native throttling; local `make lighthouse` uses the strict mobile config.
+- Cloudflare edge settings are part of the contract: keep Email Address
+  Obfuscation, Web Analytics auto-install, and managed robots.txt/Bot Preference
+  Sync off. They inject scripts or rewrite `mailto:` and break the CSP/Lighthouse.
+  `connect-src 'self'` is intentional for the robots audit; see README § Security.
 - Keep `cv.pdf` and `dist/` out of git.
 
 ## Docs

@@ -86,8 +86,23 @@ screenshot command at `--window-size=32,32`, then verify it is a 32×32 PNG.
 
 ## Security
 
-The CSP is `default-src 'none'` with only same-origin styles, fonts, and images.
-There are no scripts, inline styles, forms, frames, or external asset requests.
-The site sends apex-only HSTS (`max-age=31536000`, no subdomains or preload),
-`X-Content-Type-Options: nosniff`, `X-Frame-Options: DENY`,
-a referrer policy, and a restrictive permissions policy.
+The CSP is `default-src 'none'` with same-origin styles, fonts, images, and
+fetches (`connect-src 'self'`). The fetch directive is intentional: Lighthouse's
+robots.txt audit is subject to the page CSP, and without it the live SEO audit
+fails even though `/robots.txt` is valid. There are no scripts, inline styles,
+forms, frames, or external asset requests. The site sends apex-only HSTS
+(`max-age=31536000`, no subdomains or preload), `X-Content-Type-Options: nosniff`,
+`X-Frame-Options: DENY`, a referrer policy, and a restrictive permissions policy.
+
+### Cloudflare edge settings
+
+These zone settings are part of the contract and must stay off:
+
+- **Email Address Obfuscation**: rewrites `mailto:` links and injects an
+  email-decode script that the CSP blocks.
+- **Web Analytics auto-install**: injects the Cloudflare Insights beacon, which
+  the CSP blocks and Lighthouse reports as a console error.
+- **Managed robots.txt / Bot Preference Sync**: prepends Cloudflare's managed
+  block and makes Lighthouse's robots.txt audit fail.
+
+The site is a Pages direct upload; the Pages project has no Web Analytics tag.
