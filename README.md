@@ -23,7 +23,7 @@ downloaded after the build and before validation.
 
 - `index.html`, `404.html`, `styles.css`: the site.
 - `assets/fonts/`: self-hosted Comic Neue 400/700 and its OFL license.
-- `assets/favicon.svg`, `assets/favicon-32.png`, `assets/og.png`: icons and social card.
+- `assets/favicon-2026.svg`, `assets/favicon-32-2026.png`, `assets/og-2026.png`: icons and social card.
 - `tools/og.html`: source for the 1200×630 OG card. Not deployed.
 - `tools/favicon.html`: 256px render source for the 32px favicon. Not deployed.
 - `tools/check-links.py`: dependency-free link and policy checker used by `make validate`.
@@ -123,7 +123,7 @@ after changing its source:
 python3 -m http.server 8000 &
 "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" \
   --headless=new --disable-gpu --hide-scrollbars --virtual-time-budget=5000 \
-  --force-device-scale-factor=1 --screenshot=assets/og.png \
+  --force-device-scale-factor=1 --screenshot=assets/og-2026.png \
   --window-size=1200,630 \
   http://127.0.0.1:8000/tools/og.html
 ```
@@ -138,8 +138,8 @@ python3 -m http.server 8000 &
   --force-device-scale-factor=1 --screenshot=/tmp/favicon-256.png \
   --window-size=256,256 \
   http://127.0.0.1:8000/tools/favicon.html
-sips -z 32 32 /tmp/favicon-256.png --out assets/favicon-32.png
-sips -g pixelWidth -g pixelHeight assets/favicon-32.png
+sips -z 32 32 /tmp/favicon-256.png --out assets/favicon-32-2026.png
+sips -g pixelWidth -g pixelHeight assets/favicon-32-2026.png
 ```
 
 ## Security

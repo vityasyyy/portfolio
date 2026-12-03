@@ -37,7 +37,8 @@ Validation order locally: `make build && make cv && make validate`.
   typefaces.
 - Section title bars: Work purple, Experience teal, About orange, Contact deep
   magenta. Tags are plain labels, not beveled buttons. Only real links are
-  interactive; never add `tabindex` to non-interactive elements.
+  interactive; never add `tabindex` to non-interactive elements, except
+  `tabindex="-1"` on the `<main>` skip target (a focus target, not a tab stop).
 - Desktop has a 200px left rail with SECTIONS and ELSEWHERE. Below 860px the
   sections become a compact `Jump to` strip under the hero and the elsewhere
   links move after Contact. Keep the DOM order `jump → main → elsewhere`.
@@ -45,9 +46,9 @@ Validation order locally: `make build && make cv && make validate`.
   `make validate` fails on both.
 - `LAST_UPDATED` is a build placeholder. Keep it in `index.html`, `404.html`,
   and `sitemap.xml`; the build replaces it with the last commit date.
-- `assets/og.png` is generated from `tools/og.html`; the favicon PNG is
-  generated from `tools/favicon.html` over `assets/favicon.svg`. `tools/` is
-  not deployed.
+- `assets/og-2026.png` is generated from `tools/og.html`; the favicon PNG is
+  generated from `tools/favicon.html` over `assets/favicon-2026.svg`. `tools/`
+  is not deployed.
 
 ## Gotchas
 
