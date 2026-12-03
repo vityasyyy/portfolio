@@ -45,8 +45,8 @@ Validation order locally: `make build && make cv && make validate`.
   the CSP. HSTS stays apex-only; do not add `includeSubDomains` or `preload`
   because the zone has a wildcard tunnel record.
 - `ci.yml` validates pull requests and manual runs; only `deploy.yml` deploys,
-  and only from `main`. CI sets `LIGHTHOUSE_CONFIG=lighthouserc.ci.json` for
-  native throttling; local `make lighthouse` uses the strict mobile config.
+  and only from `main`. CI and deploy set `LIGHTHOUSE_CONFIG=lighthouserc.ci.json`
+  for native throttling; local `make lighthouse` uses the strict mobile config.
 - Keep `cv.pdf` and `dist/` out of git.
 
 ## Docs

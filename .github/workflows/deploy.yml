@@ -40,6 +40,8 @@ jobs:
 
       - name: Lighthouse
         run: make lighthouse
+        env:
+          LIGHTHOUSE_CONFIG: lighthouserc.ci.json
 
       - name: Deploy
         uses: cloudflare/wrangler-action@v3

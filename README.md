@@ -41,7 +41,9 @@ The workflow builds, runs `make cv` to download
 runs Lighthouse CI, then uploads `dist/` with
 `wrangler pages deploy dist --project-name=vityasy-me --branch=main`. There is no
 Cloudflare Pages Git integration. A manual dispatch deploys `main`; the job is skipped
-on other refs.
+on other refs. The Lighthouse step sets `LIGHTHOUSE_CONFIG=lighthouserc.ci.json`
+so the deploy check uses native throttling on the shared runner; local
+`make lighthouse` keeps the strict mobile config.
 
 Secrets required in this repository: `CLOUDFLARE_API_TOKEN`, `CLOUDFLARE_ACCOUNT_ID`.
 The CV repo can send the `cv-updated` dispatch with its own cross-repo token
