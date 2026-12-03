@@ -59,7 +59,8 @@ Validation order locally: `make build && make cv && make validate`.
 - Lighthouse is strict: all four categories 1.0, LCP ≤ 1500 ms, CLS ≤ 0.01,
   TBT ≤ 50 ms, total bytes ≤ 100 KB. Do not loosen the budgets to fix a page.
   Both Comic Neue weights are preloaded; recheck CLS and total bytes if you add
-  assets.
+  assets. CI collects three runs and asserts the median to absorb shared-runner
+  TBT spikes; local `make lighthouse` remains one strict mobile run.
 - `_headers` is only honored by Cloudflare Pages. Local servers will not send
   the CSP. HSTS stays apex-only; do not add `includeSubDomains` or `preload`
   because the zone has a wildcard tunnel record.
