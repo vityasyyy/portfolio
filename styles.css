@@ -260,11 +260,13 @@ a:focus:not(:focus-visible) {
   border-bottom: 1px solid var(--border);
   background: var(--navy);
   color: #ffffff;
+  contain: layout paint;
 }
 
 .ticker-track {
   display: flex;
   width: max-content;
+  will-change: transform;
   animation: ticker-scroll 38s linear infinite;
 }
 
@@ -410,6 +412,7 @@ section[id] {
   height: 8px;
   background: var(--lime);
   box-shadow: 0 0 6px rgba(180, 255, 57, 0.65);
+  will-change: opacity;
   animation: led-pulse 2.4s steps(2, end) infinite;
 }
 
