@@ -42,3 +42,4 @@ jobs:
           name: lighthouse-report
           path: .lighthouseci
           if-no-files-found: warn
+          include-hidden-files: true
