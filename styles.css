@@ -381,6 +381,14 @@ section[id] {
   scroll-margin-top: 12px;
 }
 
+#stack,
+#work,
+#experience,
+#contact {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 640px;
+}
+
 .panel {
   margin: 0 0 16px;
   border: 1px solid var(--border);
