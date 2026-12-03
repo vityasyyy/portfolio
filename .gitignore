@@ -1,0 +1,8 @@
+dist/
+cv.pdf
+artifacts/
+node_modules/
+.lighthouseci/
+.wrangler/
+.DS_Store
+WORKER-REPORT.md
