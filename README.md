@@ -47,6 +47,11 @@ Secrets required in this repository: `CLOUDFLARE_API_TOKEN`, `CLOUDFLARE_ACCOUNT
 The CV repo can send the `cv-updated` dispatch with its own cross-repo token
 (`CV_DISPATCH_TOKEN`), added later in that repo. This workflow needs no PAT.
 
+## CI
+
+`.github/workflows/ci.yml` runs on pull requests and manual dispatch. It builds,
+downloads the CV, validates, and runs Lighthouse. It never deploys.
+
 ## Updating content
 
 Edit `index.html` for copy and links, and `styles.css` for layout. Keep the
@@ -78,5 +83,6 @@ screenshot command at `--window-size=32,32`, then verify it is a 32×32 PNG.
 
 The CSP is `default-src 'none'` with only same-origin styles, fonts, and images.
 There are no scripts, inline styles, forms, frames, or external asset requests.
-The site sends HSTS, `X-Content-Type-Options: nosniff`, `X-Frame-Options: DENY`,
+The site sends apex-only HSTS (`max-age=31536000`, no subdomains or preload),
+`X-Content-Type-Options: nosniff`, `X-Frame-Options: DENY`,
 a referrer policy, and a restrictive permissions policy.

@@ -42,7 +42,10 @@ Validation order locally: `make build && make cv && make validate`.
 - Lighthouse is strict: all four categories 1.0, LCP ≤ 1500 ms, CLS ≤ 0.01,
   TBT ≤ 50 ms, total bytes ≤ 100 KB. Do not loosen the budgets to fix a page.
 - `_headers` is only honored by Cloudflare Pages. Local servers will not send
-  the CSP.
+  the CSP. HSTS stays apex-only; do not add `includeSubDomains` or `preload`
+  because the zone has a wildcard tunnel record.
+- `ci.yml` validates pull requests and manual runs; only `deploy.yml` deploys,
+  and only from `main`.
 - Keep `cv.pdf` and `dist/` out of git.
 
 ## Docs
