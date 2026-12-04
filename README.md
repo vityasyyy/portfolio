@@ -22,7 +22,7 @@ downloaded after the build and before validation.
 ## Layout
 
 - `index.html`, `404.html`, `styles.css`: the site.
-- `assets/fonts/`: self-hosted Comic Neue 400/700 and its OFL license.
+- `assets/fonts/`: self-hosted Comic Neue 400/700 and Departure Mono 1.500, with both OFL licenses.
 - `assets/favicon-2026.svg`, `assets/favicon-32-2026.png`, `assets/og-2026.png`: icons and social card.
 - `tools/og.html`: source for the 1200×630 OG card. Not deployed.
 - `tools/favicon.html`: 256px render source for the 32px favicon. Not deployed.
@@ -34,11 +34,21 @@ downloaded after the build and before validation.
 
 ### Type
 
-Comic Sans MS / Comic Sans is used when installed. Everywhere else the page
-falls back to self-hosted Comic Neue 400/700, declared with `local()` before the
-woff2 so macOS and Windows use the installed font. Both weights are preloaded.
-Small metadata and code use Courier New. There is no other font and no pixel
-typeface.
+Three families, in order of use:
+
+- **Display** — Comic Sans MS / Comic Sans when installed, otherwise
+  self-hosted Comic Neue 400/700 declared with `local()` before the woff2. Used
+  for the name, section titles, project titles, role names, and the education
+  school/degree.
+- **Body** — Verdana, Geneva, Tahoma, sans-serif. Used for paragraphs, project
+  and experience descriptions, coursework, and links.
+- **Meta** — Departure Mono 1.500 (OFL, self-hosted, 22.5 KB). Used for nav
+  labels, SECTIONS/ELSEWHERE, dates, tags, the status strip, `CURRENT`,
+  `in progress`, GPA, metadata, and the footer timestamp. Its license is
+  `assets/fonts/OFL-departure-mono.txt`.
+
+The index preloads all three fonts. The 404 uses the same hierarchy without the
+Departure Mono preload. Courier New remains only as the mono fallback.
 
 ### Palette
 
@@ -46,32 +56,35 @@ typeface.
 |---|---|---|
 | Cream | `#fff4d6` | Page, confetti tile |
 | Paper | `#ffffff` | Panels, cards |
-| Sand | `#f6e7c8` | Work cards |
+| Sand | `#f6e7c8` | Project cards |
 | Silver | `#d9d9d9` | Bevels, buttons |
 | Ink | `#1a1a1a` | Body text, borders |
 | Muted | `#5a4a3a` | Metadata |
 | Link | `#0000ee` | Links |
 | Visited | `#6a1b9a` | Visited links |
 | Hover | `#c2185b` | White-on-magenta hover |
-| Purple | `#5b2a86` | Header, Work title bar |
+| Purple | `#5b2a86` | Header, Projects title bar |
+| Blue | `#1f4ea8` | Education title bar |
 | Teal | `#007c7c` | Experience title bar |
 | Orange | `#ff7a00` | About title bar |
 | Magenta | `#ff2e88` | Accents, name shadow, pattern |
 | Deep magenta | `#d6006e` | Contact title bar |
-| Yellow | `#ffd23f` | Name, status strip, labels |
+| Yellow | `#ffd23f` | Name, status strip, Toolbox title bar |
 | Lime | `#8bd450` | Confetti, rainbow rule |
 
-Body copy is 17–18px; section titles are 28px; metadata is 12–13px Courier.
-Hover uses `#c2185b` rather than the brighter accent magenta so white text keeps
-4.5:1 contrast.
+Body copy is 16–17px; section titles are 28px; metadata is 12–13px Departure
+Mono. Hover uses `#c2185b` rather than the brighter accent magenta so white text
+keeps 4.5:1 contrast.
 
 ### Layout
 
-Desktop gets a 200px left rail with SECTIONS and ELSEWHERE. Below 860px the
-sections become a compact `Jump to` strip under the hero, and the elsewhere
-links move below Contact. The work grid is two columns until 700px, then one.
-The header carries a CSS confetti pattern and a thick rainbow rule. Tags are
-plain labels; only real links and the three hero CTAs are interactive.
+The page follows the CV order: About → Education → Experience → Projects →
+Toolbox → Contact. Desktop gets a 200px left rail with SECTIONS and ELSEWHERE.
+Below 860px the sections become a compact `Jump to` strip under the hero, and
+the elsewhere links move below Contact. The project grid is two columns until
+700px, then one. The header carries a CSS confetti pattern and a thick rainbow
+rule. Tags are plain labels; only real links and the three hero CTAs are
+interactive.
 
 ## Deploy
 
@@ -94,8 +107,28 @@ asserts the median, so one shared-runner TBT spike does not fail a deploy;
 the budgets are unchanged.
 
 Secrets required in this repository: `CLOUDFLARE_API_TOKEN`, `CLOUDFLARE_ACCOUNT_ID`.
-The CV repo can send the `cv-updated` dispatch with its own cross-repo token
-(`CV_DISPATCH_TOKEN`), added later in that repo. This workflow needs no PAT.
+The CV repo sends the `cv-updated` dispatch with its own cross-repo token
+(`CV_DISPATCH_TOKEN`); this workflow needs no PAT. See [CV sync](#cv-sync).
+
+## CV sync
+
+Instant sync is configured: the CV repo builds and commits
+`Muhammad_Argya_Vityasy_CV.pdf` on push, then dispatches `cv-updated` to this
+repository. `deploy.yml` already listens for `repository_dispatch` of that type,
+so a CV change deploys the site without a manual run. A test dispatch started
+deploy run [47258828321](https://github.com/vityasyyy/portfolio/actions/runs/47258828321).
+
+The token is a fine-grained PAT scoped to `vityasyyy/portfolio` with **Contents
+read/write** and **Metadata read**, stored as `CV_DISPATCH_TOKEN` in the
+`vityasyyy/curriculum-vitae` repository. It is never committed here.
+
+To rotate it:
+
+1. Create a replacement fine-grained PAT for `vityasyyy/portfolio` with the same
+   two permissions.
+2. Replace the `CV_DISPATCH_TOKEN` secret in `vityasyyy/curriculum-vitae`.
+3. Push a CV change, confirm the resulting deploy run is dispatched, then revoke
+   the old token.
 
 ## CI
 
@@ -117,8 +150,9 @@ locally, run `make cv` after `make build`.
 
 ## Assets
 
-Fonts are Comic Neue from Fontsource, licensed under the SIL Open Font License
-1.1 (`assets/fonts/OFL.txt`). Both the 400 and 700 weights are preloaded; the
+Fonts are Comic Neue 400/700 from Fontsource, licensed under the SIL Open Font
+License 1.1 (`assets/fonts/OFL.txt`), and Departure Mono 1.500 by Helena Zhang
+(`assets/fonts/OFL-departure-mono.txt`). The index preloads all three fonts; the
 site total stays under the Lighthouse 100 KB budget. Regenerate the social card
 after changing its source:
 

@@ -22,6 +22,7 @@
   <link rel="icon" href="/assets/favicon-2026.svg" type="image/svg+xml">
   <link rel="preload" href="/assets/fonts/comic-neue-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/assets/fonts/comic-neue-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/departure-mono-regular.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/styles.css">
 </head>
 <body id="top">
@@ -35,7 +36,7 @@
         <p class="hero-intro">I build backend systems and the platforms they run on. Go services, Kubernetes, and the observability that keeps both honest.</p>
         <p class="hero-meta">Jakarta, Indonesia · CS @ UGM '27 · currently at Xendit</p>
         <div class="hero-actions">
-          <a class="button" href="#work">[ SEE THE WORK ]</a>
+          <a class="button" href="#projects">[ SEE THE PROJECTS ]</a>
           <a class="button" href="/cv.pdf">[ DOWNLOAD CV ]</a>
           <a class="button" href="mailto:vityasyyy@gmail.com">[ EMAIL ME ]</a>
         </div>
@@ -49,20 +50,93 @@
     <nav class="side-panel jump-panel" aria-labelledby="sections-title">
       <h2 id="sections-title" class="side-title"><span class="label-wide">SECTIONS</span><span class="label-narrow">Jump to</span></h2>
       <ul class="side-links">
-        <li><a href="#work">Work</a></li>
-        <li><a href="#experience">Experience</a></li>
         <li><a href="#about">About</a></li>
+        <li><a href="#education">Education</a></li>
+        <li><a href="#experience">Experience</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#toolbox">Toolbox</a></li>
         <li><a href="#contact">Contact</a></li>
       </ul>
     </nav>
 
     <main id="main" tabindex="-1">
-      <section id="work" class="panel panel-work" aria-labelledby="work-title">
+      <section id="about" class="panel panel-about" aria-labelledby="about-title">
         <div class="panel-bar">
-          <h2 id="work-title">Work</h2>
+          <h2 id="about-title">About</h2>
         </div>
         <div class="panel-body">
-          <div class="work-grid">
+          <div class="prose">
+            <p>I'm Argya, a backend and platform engineer in Jakarta. Most of my work sits between Go services and the infrastructure they run on: event-driven pipelines, GitOps deployments, and the monitoring that tells you when either one lies. I'm finishing a Computer Science degree at UGM, where my thesis compares manual deployment with GitOps under configuration drift. Currently a software engineer intern at Xendit.</p>
+            <p>Outside work I listen to prog rock and watch films. I like systems that are boring in production.</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="education" class="panel panel-education" aria-labelledby="education-title">
+        <div class="panel-bar">
+          <h2 id="education-title">Education</h2>
+        </div>
+        <div class="panel-body">
+          <div class="edu-row">
+            <h3 class="edu-school">Universitas Gadjah Mada</h3>
+            <p class="edu-location">Yogyakarta, Indonesia</p>
+          </div>
+          <div class="edu-row">
+            <h4 class="edu-degree">Bachelor of Computer Science</h4>
+            <p class="edu-dates">Aug 2023 – Expected 2027</p>
+          </div>
+          <p class="edu-gpa">GPA 3.87 / 4.00</p>
+          <p class="edu-coursework">Relevant coursework: Algorithms and Data Structures, Scalable Software Engineering, Cloud Computing, Cyber Security</p>
+        </div>
+      </section>
+
+      <section id="experience" class="panel panel-experience" aria-labelledby="experience-title">
+        <div class="panel-bar">
+          <h2 id="experience-title">Experience</h2>
+        </div>
+        <div class="panel-body">
+          <ol class="timeline">
+            <li class="xp">
+              <div class="xp-head">
+                <h3 class="xp-role">Software Engineer Intern<span class="sr-only"> at Xendit</span></h3>
+                <p class="xp-dates">Sep 2026 – Present</p>
+              </div>
+              <p class="xp-org">Xendit · Jakarta <span class="status">CURRENT</span></p>
+            </li>
+            <li class="xp">
+              <div class="xp-head">
+                <h3 class="xp-role">Software Engineer Intern<span class="sr-only"> at GDP Labs</span></h3>
+                <p class="xp-dates">Feb – Jun 2026</p>
+              </div>
+              <p class="xp-org">GDP Labs · Jakarta</p>
+              <p class="xp-desc">Multi-agent LLM workflows, a connectors SDK, and multi-tenant IAM provisioning.</p>
+            </li>
+            <li class="xp">
+              <div class="xp-head">
+                <h3 class="xp-role">Backend Engineer<span class="sr-only"> at PT Satria Duta Raya</span></h3>
+                <p class="xp-dates">Oct 2025 – Jan 2026</p>
+              </div>
+              <p class="xp-org">PT Satria Duta Raya · Yogyakarta</p>
+              <p class="xp-desc">Go/Gin backend across six domains, a Redis Streams ranking pipeline, and Prometheus/Grafana observability.</p>
+            </li>
+            <li class="xp">
+              <div class="xp-head">
+                <h3 class="xp-role">Backend Engineer<span class="sr-only"> at JOINMUN 2025</span></h3>
+                <p class="xp-dates">Apr – Oct 2025</p>
+              </div>
+              <p class="xp-org">JOINMUN 2025 · Yogyakarta</p>
+              <p class="xp-desc">Registration platform at 500+ concurrent users, 99.9% availability, and 40% less manual work.</p>
+            </li>
+          </ol>
+        </div>
+      </section>
+
+      <section id="projects" class="panel panel-projects" aria-labelledby="projects-title">
+        <div class="panel-bar">
+          <h2 id="projects-title">Projects</h2>
+        </div>
+        <div class="panel-body">
+          <div class="project-grid">
             <article class="card">
               <h3 class="card-title"><a href="https://github.com/vityasyyy/invenio-rdm-gitops">InvenioRDM GitOps Infrastructure</a></h3>
               <p class="card-line">16-component research platform on RKE2, deployed by ArgoCD across 9 sync waves, with zero inbound ports and full observability.</p>
@@ -95,64 +169,24 @@
             </article>
 
             <article class="card">
-              <h3 class="card-title"><a href="https://github.com/vityasyyy/cskg">CSKG</a></h3>
-              <p class="card-line">An event-driven pipeline that turns unstructured threat intel into a STIX 2.1 knowledge graph.</p>
+              <h3 class="card-title"><a href="https://github.com/vityasyyy/do-self-host">Homelab &amp; Self-Hosting</a></h3>
+              <p class="card-line">Self-hosted Docker stack with Traefik, Grafana, and Prometheus, plus Terraform/Ansible VPS provisioning.</p>
               <ul class="tags">
-                <li>Python</li>
-                <li>LLM</li>
-                <li>STIX</li>
+                <li>Docker</li>
+                <li>Traefik</li>
+                <li>Prometheus</li>
+                <li>Terraform</li>
               </ul>
             </article>
           </div>
         </div>
       </section>
 
-      <section id="experience" class="panel panel-experience" aria-labelledby="experience-title">
+      <section id="toolbox" class="panel panel-toolbox" aria-labelledby="toolbox-title">
         <div class="panel-bar">
-          <h2 id="experience-title">Experience</h2>
+          <h2 id="toolbox-title">Toolbox</h2>
         </div>
         <div class="panel-body">
-          <ol class="timeline">
-            <li class="xp">
-              <div class="xp-head">
-                <h3 class="xp-role">Software Engineer Intern · Xendit · Jakarta</h3>
-                <p class="xp-dates">Sep 2026 – Present</p>
-              </div>
-            </li>
-            <li class="xp">
-              <div class="xp-head">
-                <h3 class="xp-role">Software Engineer Intern · GDP Labs · Jakarta</h3>
-                <p class="xp-dates">Feb – Jun 2026</p>
-              </div>
-              <p class="xp-desc">Multi-agent LLM workflows, a connectors SDK, and multi-tenant IAM provisioning.</p>
-            </li>
-            <li class="xp">
-              <div class="xp-head">
-                <h3 class="xp-role">Backend Engineer · PT Satria Duta Raya · Yogyakarta</h3>
-                <p class="xp-dates">Oct 2025 – Jan 2026</p>
-              </div>
-              <p class="xp-desc">Go/Gin backend across six domains, a Redis Streams ranking pipeline, and Prometheus/Grafana observability.</p>
-            </li>
-            <li class="xp">
-              <div class="xp-head">
-                <h3 class="xp-role">Backend Engineer · JOINMUN 2025 · Yogyakarta</h3>
-                <p class="xp-dates">Apr – Oct 2025</p>
-              </div>
-              <p class="xp-desc">Registration platform at 500+ concurrent users, 99.9% availability, and 40% less manual work.</p>
-            </li>
-          </ol>
-        </div>
-      </section>
-
-      <section id="about" class="panel panel-about" aria-labelledby="about-title">
-        <div class="panel-bar">
-          <h2 id="about-title">About</h2>
-        </div>
-        <div class="panel-body">
-          <div class="prose">
-            <p>I'm Argya, a backend and platform engineer in Jakarta. Most of my work sits between Go services and the infrastructure they run on: event-driven pipelines, GitOps deployments, and the monitoring that tells you when either one lies. I'm finishing a Computer Science degree at UGM, where my thesis compares manual deployment with GitOps under configuration drift. Currently a software engineer intern at Xendit.</p>
-            <p>Outside work I listen to prog rock and watch films. I like systems that are boring in production.</p>
-          </div>
           <dl class="toolbox">
             <dt>BUILD</dt>
             <dd>Go · Python · TypeScript</dd>
