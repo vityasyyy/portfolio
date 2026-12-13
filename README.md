@@ -3,8 +3,8 @@
 Source for https://vityasy.me: a single hand-written page with zero JavaScript,
 zero trackers, and zero third-party runtime requests. The visual direction is a
 lean GeoCities/Yahoo!-directory homepage: cream confetti paper, silver bevels,
-colored section bars, and a left link rail. Built to `dist/` and deployed to
-Cloudflare Pages with Wrangler.
+colored section bars, and a full-width section directory bar. Built to `dist/`
+and deployed to Cloudflare Pages with Wrangler.
 
 ## Local commands
 
@@ -43,7 +43,7 @@ Three families, in order of use:
 - **Body** — Verdana, Geneva, Tahoma, sans-serif. Used for paragraphs, project
   and experience descriptions, coursework, and links.
 - **Meta** — Departure Mono 1.500 (OFL, self-hosted, 22.5 KB). Used for nav
-  labels, SECTIONS/ELSEWHERE, dates, tags, the status strip, `CURRENT`,
+  labels, SECTIONS, dates, tags, the status strip, `CURRENT`,
   `in progress`, GPA, metadata, and the footer timestamp. Its license is
   `assets/fonts/OFL-departure-mono.txt`.
 
@@ -79,12 +79,13 @@ keeps 4.5:1 contrast.
 ### Layout
 
 The page follows the CV order: About → Education → Experience → Projects →
-Toolbox → Contact. Desktop gets a 200px left rail with SECTIONS and ELSEWHERE.
-Below 860px the sections become a compact `Jump to` strip under the hero, and
-the elsewhere links move below Contact. The project grid is two columns until
-700px, then one. The header carries a CSS confetti pattern and a thick rainbow
-rule. Tags are plain labels; only real links and the three hero CTAs are
-interactive.
+Toolbox → Contact. A full-width SECTIONS directory bar sits under the hero at
+every width, above `<main>`: six columns above 860px, three at 860px and below,
+and two at 400px and below. Content spans the full wrap; there is no side rail,
+and the bar is not sticky. Contact also carries the Spotify and Letterboxd
+links. The project grid is two columns until 700px, then one. The header
+carries a CSS confetti pattern and a thick rainbow rule. Tags are plain labels;
+only real links and the three hero CTAs are interactive.
 
 ## Deploy
 

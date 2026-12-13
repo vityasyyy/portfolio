@@ -37,18 +37,20 @@ Validation order locally: `make build && make cv && make validate`.
   it sets the name, section titles, project titles, role names, and education
   school/degree. Body is Verdana, Geneva, Tahoma, sans-serif for paragraphs,
   descriptions, coursework, and links. Meta is self-hosted Departure Mono 1.500
-  (OFL, `assets/fonts/OFL-departure-mono.txt`) for nav labels, SECTIONS and
-  ELSEWHERE, dates, tags, status strip, GPA, `CURRENT`, `in progress`, and the
-  footer timestamp. Do not add another family.
+  (OFL, `assets/fonts/OFL-departure-mono.txt`) for nav labels, SECTIONS,
+  dates, tags, status strip, GPA, `CURRENT`, `in progress`, and the footer
+  timestamp. Do not add another family.
 - Section order is About, Education, Experience, Projects, Toolbox, Contact.
   Title bars: About orange, Education blue, Experience teal, Projects purple,
   Toolbox yellow with ink text, Contact deep magenta. Tags are plain labels, not
   beveled buttons. Only real links are interactive; never add `tabindex` to
   non-interactive elements, except `tabindex="-1"` on the `<main>` skip target
   (a focus target, not a tab stop).
-- Desktop has a 200px left rail with SECTIONS and ELSEWHERE. Below 860px the
-  sections become a compact `Jump to` strip under the hero and the elsewhere
-  links move after Contact. Keep the DOM order `jump → main → elsewhere`.
+- A full-width SECTIONS directory bar sits under the hero above `<main>` at
+  every width. It is 6 columns above 860px, 3 columns at 860px and below, and
+  2 columns at 400px and below. Content spans the full wrap; there is no side
+  rail or sticky nav. Contact carries the Spotify and Letterboxd links. Keep
+  the DOM order `nav → main`.
 - The CSP in `_headers` is strict. Any inline style or script breaks it, and
   `make validate` fails on both.
 - `LAST_UPDATED` is a build placeholder. Keep it in `index.html`, `404.html`,
