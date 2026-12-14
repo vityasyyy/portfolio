@@ -2,10 +2,10 @@
 
 Source for https://vityasy.me: a single hand-written HTML and CSS page with
 zero JavaScript, zero web fonts, zero trackers, and zero third-party runtime
-requests. The visual direction follows `kernel.org/category/releases.html` and
-a clean CV layout: centered `52em` white document sheets on a warm `#f0ede3`
-canvas, `#f7f6f1` zebra-striped rows, justified desktop prose, classic
-Helvetica/Arial + Courier New system fonts, and `color-scheme: only light`.
+requests. The visual direction is pure black-and-white minimal brutalist HTML
+with a clean CV layout: centered `820px` column on `#ffffff`, crisp `1px`/`2px`
+black rules, classic `Times New Roman` prose (justified on desktop) with
+`Courier New` metadata, raw `#0000ee` links, and `color-scheme: only light`.
 Built to `dist/` and deployed to Cloudflare Pages with Wrangler.
 
 ## Local commands
@@ -37,34 +37,30 @@ downloaded after the build and before validation.
 
 Two classic system font stacks, zero font downloads:
 
-- **Sans** — `"Helvetica Neue", Helvetica, Arial, sans-serif` for headings and body prose.
-- **Mono** — `"Courier New", Courier, monospace` for role, actions, status, dates, tech stack, labels, and footer metadata.
+- **Serif** — `"Times New Roman", Times, serif` for the name, entry titles, and body prose.
+- **Mono** — `"Courier New", Courier, monospace` for section headings (`h2`), role, actions, status, nav, dates, tech stack, labels, and footer metadata.
 
 ### Palette
 
-Light-only `kernel.org`-inspired archival palette (`color-scheme: only light`):
+Pure black-and-white palette (`color-scheme: only light`):
 
-| Token | Value | Use |
-|---|---|---|
-| `--page` | `#f0ede3` | Page canvas |
-| `--sheet` | `#ffffff` | Banner and main document sheets |
-| `--zebra` | `#f7f6f1` | Status box and alternating table/list rows |
-| `--ink` | `#2c1d00` | Headings and body text |
-| `--muted` | `#645b42` | Metadata, dates, and labels |
-| `--border` | `#ccc8b8` | Sheet borders and row dividers |
-| `--border-strong` | `#b6b09a` | Sheet bottom border |
-| `--link` | `#2547c5` | Links |
-| `--visited` | `#6d3f80` | Visited links |
-| `--hover` | `#7d6100` | Section nav links and hover accent |
+| Value | Use |
+|---|---|
+| `#ffffff` | Page background |
+| `#000000` | Text, section rules, inverted link hover |
+| `#444444` | Metadata, dates, and labels |
+| `#d4d4d4` / `#e5e5e5` | Entry and key-value hairlines |
+| `#0000ee` | Links |
+| `#551a8b` | Visited links |
 
 ### Layout
 
-Centered `52em` white banner and content sheets on `#f0ede3`, following the CV
-order: About → Education → Experience → Projects → Toolbox → Contact. The top
-banner holds the name, role, intro, quick actions, and centered section nav.
-Prose paragraphs are justified on desktop and left-aligned below `600px`.
-Experience, Projects, Toolbox, and Contact use `#f7f6f1` zebra rows. Contact
-carries Spotify and Letterboxd.
+Centered `820px` column on `#ffffff` following the CV order: About → Education →
+Experience → Projects → Toolbox → Contact. The header pairs the name/role with
+inline `[Projects] [Download CV] [Email me]` actions above an inline `<nav>`
+bounded by crisp black rules that wraps naturally on narrow viewports. Prose is
+justified on desktop and left-aligned below `600px`. Contact carries Spotify
+and Letterboxd. Zero boxes, shadows, rounded corners, or sticky bars.
 
 ## Deploy
 

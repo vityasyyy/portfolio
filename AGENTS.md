@@ -23,24 +23,22 @@ Validation order locally: `make build && make cv && make validate`.
   embeds. System fonts only; assets are self-hosted.
 - Do not invent content or metrics. Xendit is title-only. No phone. Keep the
   copy in `index.html` factual.
-- Visual direction is inspired by `kernel.org/category/releases.html` and a
-  clean technical CV: warm light-stone canvas (`#f0ede3`) framing centered
-  `52em` white document sheets (`#ffffff`) with thin `#ccc8b8` borders,
-  justified prose on desktop (left-aligned on mobile), subtle `#f7f6f1` zebra
-  striping on Experience/Projects/Toolbox/Contact rows, and
+- Visual direction is pure black-and-white minimal brutalist HTML with a clean
+  CV rhythm: centered `820px` document on `#ffffff`, `#000000` ink and rules,
+  raw `#0000ee` / `#551a8b` links, inverted black hover, justified prose on
+  desktop (left-aligned below `600px`), zero boxes/shadows/rounded corners, and
   `color-scheme: only light`.
-- Palette (light only): page `#f0ede3`; sheet `#ffffff`; zebra `#f7f6f1`; ink
-  `#2c1d00`; muted `#645b42`; border `#ccc8b8` / `#b6b09a`; link `#2547c5`;
-  visited `#6d3f80`; hover/nav `#7d6100`. Keep ≥ 4.5:1 contrast everywhere.
-- Two classic system font roles only, zero web fonts: `"Helvetica Neue",
-  Helvetica, Arial, sans-serif` for headings and body prose; `"Courier New",
-  Courier, monospace` for role, actions, status, dates, tech stacks, labels,
-  and footer.
+- Palette (white only): page `#ffffff`; ink `#000000`; muted `#444444`; row
+  hairlines `#d4d4d4` / `#e5e5e5`; link `#0000ee`; visited `#551a8b`. Keep
+  ≥ 4.5:1 contrast everywhere.
+- Two classic system font roles only, zero web fonts: `"Times New Roman",
+  Times, serif` for name, entry titles, and body prose; `"Courier New",
+  Courier, monospace` for section headings (`h2`), role, actions, status, nav,
+  dates, tech stacks, labels, and footer.
 - Section order is About, Education, Experience, Projects, Toolbox, Contact.
-  Inline `<nav>` sits at the bottom of `<header class="sheet banner">` above
-  `<main>` and wraps cleanly at every width; there is no side rail or sticky
-  nav. Contact carries Spotify and Letterboxd. Keep the DOM order
-  `header` (with inline `<nav>`) → `main`.
+  Inline `<nav>` sits between `<header>` and `<main>` and wraps cleanly at
+  every width; there is no side rail or sticky nav. Contact carries Spotify and
+  Letterboxd. Keep the DOM order `header → nav → main`.
 - Only real links are interactive; never add `tabindex` to non-interactive
   elements, except `tabindex="-1"` on the `<main>` skip target (a focus target,
   not a tab stop).
