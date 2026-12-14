@@ -5,7 +5,7 @@ Source for https://vityasy.me. Read `README.md` first.
 ## Commands
 
 ```sh
-make build        # source -> dist/, injects LAST_UPDATED
+make build        # source -> dist/, injects LAST_UPDATED and ASSET_VERSION
 make cv           # download the CV to dist/cv.pdf (never committed)
 make dev          # build + http://localhost:8000
 make validate     # html-validate on source + link/fragment/policy check on dist
@@ -23,29 +23,35 @@ Validation order locally: `make build && make cv && make validate`.
   embeds. System fonts only; assets are self-hosted.
 - Do not invent content or metrics. Xendit is title-only. No phone. Keep the
   copy in `index.html` factual.
-- Visual direction is pure black-and-white minimal brutalist HTML with a clean
-  CV rhythm: centered `820px` document on `#ffffff`, `#000000` ink and rules,
-  raw `#0000ee` / `#551a8b` links, inverted black hover, justified prose on
-  desktop (left-aligned below `600px`), zero boxes/shadows/rounded corners, and
+- Visual direction is full-width white-only minimal HTML: left-aligned full
+  viewport (`24px 32px 48px` desktop padding, `16px 18px 32px` mobile), pure
+  `#ffffff` ground, `#000000` ink and full-width `1px` rules, native bulleted
+  `<ul>` section nav, every clickable clearly styled as a `#0000ee` underlined
+  link with subtle `#e8efff` hover/focus highlight, and
   `color-scheme: only light`.
 - Palette (white only): page `#ffffff`; ink `#000000`; muted `#444444`; row
-  hairlines `#d4d4d4` / `#e5e5e5`; link `#0000ee`; visited `#551a8b`. Keep
-  ≥ 4.5:1 contrast everywhere.
-- Two classic system font roles only, zero web fonts: `"Times New Roman",
-  Times, serif` for name, entry titles, and body prose; `"Courier New",
-  Courier, monospace` for section headings (`h2`), role, actions, status, nav,
-  dates, tech stacks, labels, and footer.
+  hairlines `#d4d4d4` / `#e5e5e5`; link `#0000ee`; visited `#551a8b`; hover
+  `#0022aa` on `#e8efff`; selection `#d6e4ff`. Keep ≥ 4.5:1 contrast
+  everywhere.
+- Two system font roles only, zero web fonts: system sans (`system-ui`,
+  `-apple-system`, `BlinkMacSystemFont`, `"Segoe UI"`, `Helvetica`, `Arial`,
+  `sans-serif`) for name, intro, status, nav, and body prose; system monospace
+  (`ui-monospace`, `SFMono-Regular`, `Menlo`, `Monaco`, `Consolas`,
+  `"Liberation Mono"`, `monospace`) for section headings (`h2`), entry titles
+  (`h3`), dates, subtitles, tech stacks, labels, and footer.
 - Section order is About, Education, Experience, Projects, Toolbox, Contact.
-  Inline `<nav>` sits between `<header>` and `<main>` and wraps cleanly at
-  every width; there is no side rail or sticky nav. Contact carries Spotify and
-  Letterboxd. Keep the DOM order `header → nav → main`.
+  Native bulleted `<nav>` sits between `<header>` and `<main>`. Contact carries
+  Spotify and Letterboxd. Keep the DOM order `header → nav → main`.
 - Only real links are interactive; never add `tabindex` to non-interactive
   elements, except `tabindex="-1"` on the `<main>` skip target (a focus target,
   not a tab stop).
 - The CSP in `_headers` is strict. Any inline style or script breaks it, and
   `make validate` fails on both.
-- `LAST_UPDATED` is a build placeholder. Keep it in `index.html`, `404.html`,
-  and `sitemap.xml`; the build replaces it with the last commit date.
+- `LAST_UPDATED` and `ASSET_VERSION` are build placeholders. Keep
+  `LAST_UPDATED` in `index.html`, `404.html`, and `sitemap.xml`, and
+  `ASSET_VERSION` on the `/styles.css?v={{ASSET_VERSION}}` link in `index.html`
+  and `404.html`; `make build` replaces them with the last commit date and
+  short commit SHA so browsers do not hold stale CSS across deploys.
 - `assets/og-2026.png` is generated from `tools/og.html`; the favicon PNG is
   generated from `tools/favicon.html` over `assets/favicon-2026.svg`. `tools/`
   is not deployed.

@@ -2,17 +2,18 @@
 
 Source for https://vityasy.me: a single hand-written HTML and CSS page with
 zero JavaScript, zero web fonts, zero trackers, and zero third-party runtime
-requests. The visual direction is pure black-and-white minimal brutalist HTML
-with a clean CV layout: centered `820px` column on `#ffffff`, crisp `1px`/`2px`
-black rules, classic `Times New Roman` prose (justified on desktop) with
-`Courier New` metadata, raw `#0000ee` links, and `color-scheme: only light`.
-Built to `dist/` and deployed to Cloudflare Pages with Wrangler.
+requests. The visual direction is full-width white-only minimal HTML:
+left-aligned layout on `#ffffff`, full-width `1px` black rules, native bulleted
+section nav, system sans prose with system monospace headings and metadata,
+raw `#0000ee` links with subtle `#e8efff` hover/focus highlight, and
+`color-scheme: only light`. Built to `dist/` and deployed to Cloudflare Pages
+with Wrangler.
 
 ## Local commands
 
 | Command | What it does |
 |---|---|
-| `make build` | Builds `dist/`; injects `LAST_UPDATED` from the last commit date; copies a root `cv.pdf` when present. |
+| `make build` | Builds `dist/`; injects `LAST_UPDATED` and `ASSET_VERSION` from git; copies a root `cv.pdf` when present. |
 | `make cv` | Downloads the current CV from the curriculum-vitae repo to `dist/cv.pdf`. The PDF is never committed. |
 | `make dev` | Builds, then serves `dist/` at http://localhost:8000. |
 | `make validate` | Runs `html-validate` on the source pages, then checks `dist/` local links, fragments, HTML asset references, scripts, inline styles, and placeholders. Requires a build and `dist/cv.pdf`. |
@@ -35,32 +36,35 @@ downloaded after the build and before validation.
 
 ### Type
 
-Two classic system font stacks, zero font downloads:
+Two system font stacks, zero font downloads:
 
-- **Serif** — `"Times New Roman", Times, serif` for the name, entry titles, and body prose.
-- **Mono** — `"Courier New", Courier, monospace` for section headings (`h2`), role, actions, status, nav, dates, tech stack, labels, and footer metadata.
+- **Sans** — `system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif` for the name, intro, status, nav, and body prose.
+- **Mono** — `ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace` for section headings (`h2`), entry titles (`h3`), dates, subtitles, tech stacks, labels, and footer metadata.
 
 ### Palette
 
-Pure black-and-white palette (`color-scheme: only light`):
+White-only palette (`color-scheme: only light`):
 
 | Value | Use |
 |---|---|
 | `#ffffff` | Page background |
-| `#000000` | Text, section rules, inverted link hover |
+| `#000000` | Text and full-width `1px` section rules |
 | `#444444` | Metadata, dates, and labels |
 | `#d4d4d4` / `#e5e5e5` | Entry and key-value hairlines |
 | `#0000ee` | Links |
 | `#551a8b` | Visited links |
+| `#0022aa` / `#e8efff` | Link hover & focus highlight |
+| `#d6e4ff` | Text selection highlight |
 
 ### Layout
 
-Centered `820px` column on `#ffffff` following the CV order: About → Education →
-Experience → Projects → Toolbox → Contact. The header pairs the name/role with
-inline `[Projects] [Download CV] [Email me]` actions above an inline `<nav>`
-bounded by crisp black rules that wraps naturally on narrow viewports. Prose is
-justified on desktop and left-aligned below `600px`. Contact carries Spotify
-and Letterboxd. Zero boxes, shadows, rounded corners, or sticky bars.
+Full-width left-aligned page (`24px 32px 48px` desktop padding, `16px 18px 32px`
+mobile) following the CV order: About → Education → Experience → Projects →
+Toolbox → Contact. The header stacks the name, role, `[Projects] [Download CV]
+[Email me]` links, intro, and status above a native bulleted `<nav>` list.
+Full-width `1px` black rules separate sections; prose is capped at `80ch` for
+readability. Contact carries Spotify and Letterboxd. `/styles.css` is
+cache-busted via `?v={{ASSET_VERSION}}` on each build.
 
 ## Deploy
 
