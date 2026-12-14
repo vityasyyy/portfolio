@@ -20,37 +20,29 @@ Validation order locally: `make build && make cv && make validate`.
   `<script>`, no inline event handlers, no inline styles, no frameworks, no
   bundler, and no runtime dependencies.
 - No external runtime requests: no CDN, web fonts, analytics, cookies, or
-  embeds. Assets are self-hosted.
+  embeds. System fonts only; assets are self-hosted.
 - Do not invent content or metrics. Xendit is title-only. No phone. Keep the
   copy in `index.html` factual.
-- Visual direction is GeoCities/Yahoo!-directory: cream confetti page, white
-  and sand panels, chunky silver/white/gray bevels, colored section bars, hard
-  offset shadows. No modern rounded cards or soft shadows.
-- Palette: page `#fff4d6`; panels `#ffffff`, `#f6e7c8`, `#d9d9d9`; ink
-  `#1a1a1a`; muted `#5a4a3a`; links `#0000ee`, visited `#6a1b9a`, hover white
-  on `#c2185b`; purple `#5b2a86`; blue `#1f4ea8`; teal `#007c7c`; orange
-  `#ff7a00`; magenta `#ff2e88`; deep magenta bar `#d6006e`; yellow `#ffd23f`;
-  lime `#8bd450`. Hover uses the deeper magenta so white text keeps 4.5:1
-  contrast.
-- Three font roles only. Display is Comic Sans MS / Comic Sans when installed,
-  else self-hosted Comic Neue 400/700 declared with `local()` before the woff2;
-  it sets the name, section titles, project titles, role names, and education
-  school/degree. Body is Verdana, Geneva, Tahoma, sans-serif for paragraphs,
-  descriptions, coursework, and links. Meta is self-hosted Departure Mono 1.500
-  (OFL, `assets/fonts/OFL-departure-mono.txt`) for nav labels, SECTIONS,
-  dates, tags, status strip, GPA, `CURRENT`, `in progress`, and the footer
-  timestamp. Do not add another family.
+- Visual direction is brutalist technical-spec minimal: single centered column
+  (`760px` max-width), crisp `1px`/`2px` hairlines, zero border-radius, zero
+  shadows, inverted hover/focus blocks, and native light/dark mode via
+  `prefers-color-scheme`.
+- Palette (light / dark): page `#fafafa` / `#0f1115`; surface `#f0f0f0` /
+  `#171a21`; ink `#111111` / `#ededed`; muted `#525252` / `#a1a8b5`; soft rule
+  `#d4d4d4` / `#2b303b`; link `#0038ff` / `#7aa2ff`; visited `#5b21b6` /
+  `#c4b5fd`. Keep ≥ 4.5:1 contrast in both schemes.
+- Two system font roles only, zero web fonts: system monospace (`ui-monospace`,
+  `SFMono-Regular`, `Menlo`, `Monaco`, `Consolas`, `Liberation Mono`,
+  `monospace`) for headings, nav, dates, tags, status strip, and metadata;
+  system sans (`system-ui`, `-apple-system`, `BlinkMacSystemFont`, `Segoe UI`,
+  `sans-serif`) for body prose and descriptions.
 - Section order is About, Education, Experience, Projects, Toolbox, Contact.
-  Title bars: About orange, Education blue, Experience teal, Projects purple,
-  Toolbox yellow with ink text, Contact deep magenta. Tags are plain labels, not
-  beveled buttons. Only real links are interactive; never add `tabindex` to
-  non-interactive elements, except `tabindex="-1"` on the `<main>` skip target
-  (a focus target, not a tab stop).
-- A full-width SECTIONS directory bar sits under the hero above `<main>` at
-  every width. It is 6 columns above 860px, 3 columns at 860px and below, and
-  2 columns at 400px and below. Content spans the full wrap; there is no side
-  rail or sticky nav. Contact carries the Spotify and Letterboxd links. Keep
-  the DOM order `nav → main`.
+  Inline `<nav>` sits under the hero above `<main>` and wraps cleanly at every
+  width; there is no side rail or sticky nav. Contact carries Spotify and
+  Letterboxd. Keep the DOM order `header → nav → main`.
+- Only real links are interactive; never add `tabindex` to non-interactive
+  elements, except `tabindex="-1"` on the `<main>` skip target (a focus target,
+  not a tab stop).
 - The CSP in `_headers` is strict. Any inline style or script breaks it, and
   `make validate` fails on both.
 - `LAST_UPDATED` is a build placeholder. Keep it in `index.html`, `404.html`,
@@ -67,10 +59,8 @@ Validation order locally: `make build && make cv && make validate`.
   build, or let CI download it.
 - Lighthouse is strict: all four categories 1.0, LCP ≤ 1500 ms, CLS ≤ 0.01,
   TBT ≤ 50 ms, total bytes ≤ 100 KB. Do not loosen the budgets to fix a page.
-  The index preloads Comic Neue 400/700 and Departure Mono; recheck CLS and
-  total bytes if you add assets. CI collects three runs and asserts the median
-  to absorb shared-runner TBT spikes; local `make lighthouse` remains one strict
-  mobile run.
+  CI collects three runs and asserts the median to absorb shared-runner TBT
+  spikes; local `make lighthouse` remains one strict mobile run.
 - `_headers` is only honored by Cloudflare Pages. Local servers will not send
   the CSP. HSTS stays apex-only; do not add `includeSubDomains` or `preload`
   because the zone has a wildcard tunnel record.
