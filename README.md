@@ -2,10 +2,10 @@
 
 Source for https://vityasy.me: a single hand-written HTML and CSS page with
 zero JavaScript, zero web fonts, zero trackers, and zero third-party runtime
-requests. The visual direction is brutalist technical-spec minimal: a single
-centered column, crisp `1px`/`2px` hairlines, system monospace + system sans,
-and native light/dark mode via `prefers-color-scheme`. Built to `dist/` and
-deployed to Cloudflare Pages with Wrangler.
+requests. The visual direction is white-only raw HTML brutalist: a single
+centered column on pure `#ffffff`, stark `#000000` rules and inverted section
+stamps, raw `#0000ee` links, and system monospace + system sans. Built to
+`dist/` and deployed to Cloudflare Pages with Wrangler.
 
 ## Local commands
 
@@ -41,17 +41,17 @@ Two system font stacks, zero font downloads:
 
 ### Palette
 
-Auto light and dark via `prefers-color-scheme`:
+White-only high-contrast palette:
 
-| Token | Light | Dark | Use |
-|---|---|---|---|
-| `--bg` | `#fafafa` | `#0f1115` | Page background |
-| `--surface` | `#f0f0f0` | `#171a21` | Status grid, tags |
-| `--ink` | `#111111` | `#ededed` | Body text, primary rules |
-| `--muted` | `#525252` | `#a1a8b5` | Metadata, secondary labels |
-| `--rule-soft` | `#d4d4d4` | `#2b303b` | Row dividers |
-| `--accent` | `#0038ff` | `#7aa2ff` | Links |
-| `--accent-visited` | `#5b21b6` | `#c4b5fd` | Visited links |
+| Token | Value | Use |
+|---|---|---|
+| `--bg` | `#ffffff` | Page background |
+| `--ink` | `#000000` | Text, primary rules, inverted section stamps |
+| `--muted` | `#444444` | Metadata, secondary labels |
+| `--rule-soft` | `#cccccc` | Row dividers |
+| `--link` | `#0000ee` | Links |
+| `--visited` | `#551a8b` | Visited links |
+| `--mark` | `#ffff00` | Text selection and primary CTA hover |
 
 ### Layout
 
@@ -59,7 +59,8 @@ Single centered column (`max-width: 760px`) following the CV order: About →
 Education → Experience → Projects → Toolbox → Contact. An inline section nav
 sits under the hero above `<main>` and wraps naturally on small viewports.
 Contact also carries the Spotify and Letterboxd links. Only real links are
-interactive; there are no shadows, rounded corners, or sticky bars.
+interactive; there are no soft shadows, rounded corners, or sticky bars (hero
+CTAs use hard `3px` offset shadows).
 
 ## Deploy
 
