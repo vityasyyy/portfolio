@@ -23,18 +23,18 @@ Validation order locally: `make build && make cv && make validate`.
   embeds. System fonts only; assets are self-hosted.
 - Do not invent content or metrics. Xendit is title-only. No phone. Keep the
   copy in `index.html` factual.
-- Visual direction is white-only raw HTML brutalist: single centered column
-  (`760px` max-width), pure `#ffffff` ground, `#000000` ink and `2px` rules,
-  inverted black section stamps, raw `#0000ee` / `#551a8b` links, `#ffff00`
-  selection/primary hover accent, and hard `3px` offset CTA shadows.
-- Palette (light only): page `#ffffff`; ink `#000000`; muted `#444444`; soft
-  row rule `#cccccc`; link `#0000ee`; visited `#551a8b`; mark `#ffff00`. Keep
-  ≥ 4.5:1 contrast everywhere.
-- Two system font roles only, zero web fonts: system monospace (`ui-monospace`,
-  `SFMono-Regular`, `Menlo`, `Monaco`, `Consolas`, `Liberation Mono`,
-  `monospace`) for headings, nav, dates, tags, status strip, and metadata;
-  system sans (`system-ui`, `-apple-system`, `BlinkMacSystemFont`, `Segoe UI`,
-  `sans-serif`) for body prose and descriptions.
+- Visual direction is ultra-minimal white-only HTML (Linux changelog / RFC
+  style): single `720px` column on pure `#ffffff`, `#000000` ink, thin `1px`
+  dividers, tight vertical spacing, raw `#0000ee` / `#551a8b` links, and
+  `color-scheme: only light` to prevent browser auto-dark inversion. Zero boxes,
+  shadows, or decorative chrome.
+- Palette (white only): page `#ffffff`; ink `#000000`; muted `#444444`; row
+  hairline `#d4d4d4`; link `#0000ee`; visited `#551a8b`. Keep ≥ 4.5:1 contrast.
+- Two classic system font roles only, zero web fonts: classic serif (`Georgia`,
+  `"Times New Roman"`, `Times`, `serif`) for headings and body prose; system
+  monospace (`ui-monospace`, `SFMono-Regular`, `Menlo`, `Monaco`, `Consolas`,
+  `"Liberation Mono"`, `monospace`) for nav, dates, status, tech stack, and
+  labels.
 - Section order is About, Education, Experience, Projects, Toolbox, Contact.
   Inline `<nav>` sits under the hero above `<main>` and wraps cleanly at every
   width; there is no side rail or sticky nav. Contact carries Spotify and
