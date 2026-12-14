@@ -6,7 +6,7 @@
   <title>Argya Vityasy | Backend &amp; Platform Engineer</title>
   <meta name="description" content="Backend and platform engineer in Jakarta. Go services, Kubernetes, GitOps, and Prometheus/Grafana observability. CS at UGM, currently at Xendit.">
   <meta name="author" content="Argya Vityasy">
-  <meta name="color-scheme" content="light">
+  <meta name="color-scheme" content="only light">
   <meta name="theme-color" content="#ffffff">
   <link rel="canonical" href="https://vityasy.me/">
   <meta property="og:type" content="website">
@@ -25,192 +25,169 @@
 <body id="top">
   <a class="skip-link" href="#main">Skip to content</a>
 
-  <div class="wrap">
-    <header class="site-header">
-      <div class="hero">
-        <h1 class="hero-name">Argya Vityasy</h1>
-        <p class="hero-role">Backend &amp; Platform Engineer · Jakarta</p>
-        <p class="hero-intro">I build Go services and the Kubernetes infrastructure they run on.</p>
-        <div class="hero-actions">
-          <a class="action action-primary" href="#projects">Projects</a>
-          <a class="action" href="/cv.pdf">Download CV</a>
-          <a class="action" href="mailto:vityasyyy@gmail.com">Email me</a>
-        </div>
-      </div>
+  <header>
+    <h1>Argya Vityasy</h1>
+    <p class="role">Backend &amp; Platform Engineer · Jakarta</p>
+    <p class="intro">I build Go services and the Kubernetes infrastructure they run on.</p>
+    <p class="actions">
+      <a href="#projects">Projects</a> ·
+      <a href="/cv.pdf">Download CV</a> ·
+      <a href="mailto:vityasyyy@gmail.com">Email me</a>
+    </p>
+    <p class="status"><b>Currently:</b> Software Engineer Intern @ Xendit (Jakarta) · <b>Writing:</b> Kubernetes config drift thesis · <b>Off-hours:</b> Prog rock &amp; sci-fi</p>
+  </header>
 
-      <dl class="status-grid">
-        <div class="status-item">
-          <dt>Currently</dt>
-          <dd>Software Engineer Intern @ Xendit (Jakarta)</dd>
+  <nav aria-label="Sections">
+    <ul>
+      <li><a href="#about">About</a></li>
+      <li><a href="#education">Education</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#toolbox">Toolbox</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+
+  <main id="main" tabindex="-1">
+    <section id="about" aria-labelledby="about-title">
+      <h2 id="about-title">About</h2>
+      <p>Based in Jakarta, finishing my Computer Science degree at Universitas Gadjah Mada. Most of my work sits between Go services and the infrastructure under them: event-driven pipelines, GitOps deployments, and Prometheus/Grafana monitoring. My thesis compares manual Kubernetes deployments with GitOps when cluster configuration drifts. Currently a software engineer intern at Xendit.</p>
+      <p>Outside work I listen to prog rock and watch sci-fi films. I like systems that stay boring in production.</p>
+    </section>
+
+    <section id="education" aria-labelledby="education-title">
+      <h2 id="education-title">Education</h2>
+      <div class="row">
+        <h3>Universitas Gadjah Mada</h3>
+        <span class="meta">Aug 2023 – Expected 2027</span>
+      </div>
+      <p class="meta">Bachelor of Computer Science · Yogyakarta, Indonesia · GPA 3.87 / 4.00</p>
+      <p>Relevant coursework: Algorithms and Data Structures, Scalable Software Engineering, Cloud Computing, Cyber Security</p>
+    </section>
+
+    <section id="experience" aria-labelledby="experience-title">
+      <h2 id="experience-title">Experience</h2>
+      <ol class="entries">
+        <li>
+          <div class="row">
+            <h3>Software Engineer Intern<span class="sr-only"> at Xendit</span></h3>
+            <span class="meta">Sep 2026 – Present</span>
+          </div>
+          <p class="meta">Xendit · Jakarta</p>
+        </li>
+        <li>
+          <div class="row">
+            <h3>Software Engineer Intern<span class="sr-only"> at GDP Labs</span></h3>
+            <span class="meta">Feb – Jun 2026</span>
+          </div>
+          <p class="meta">GDP Labs · Jakarta</p>
+          <p>Multi-agent LLM workflows, a connectors SDK, and multi-tenant IAM provisioning.</p>
+        </li>
+        <li>
+          <div class="row">
+            <h3>Backend Engineer<span class="sr-only"> at PT Satria Duta Raya</span></h3>
+            <span class="meta">Oct 2025 – Jan 2026</span>
+          </div>
+          <p class="meta">PT Satria Duta Raya · Yogyakarta</p>
+          <p>Go/Gin backend across six domains, a Redis Streams ranking pipeline, and Prometheus/Grafana observability.</p>
+        </li>
+        <li>
+          <div class="row">
+            <h3>Backend Engineer<span class="sr-only"> at JOINMUN 2025</span></h3>
+            <span class="meta">Apr – Oct 2025</span>
+          </div>
+          <p class="meta">JOINMUN 2025 · Yogyakarta</p>
+          <p>Built the registration backend for 500+ concurrent users at 99.9% availability and cut manual staff work by 40%.</p>
+        </li>
+      </ol>
+    </section>
+
+    <section id="projects" aria-labelledby="projects-title">
+      <h2 id="projects-title">Projects</h2>
+      <ul class="entries">
+        <li>
+          <div class="row">
+            <h3><a href="https://github.com/vityasyyy/invenio-rdm-gitops">InvenioRDM GitOps Infrastructure</a></h3>
+            <span class="meta">Kubernetes · ArgoCD · Cloudflare · Observability</span>
+          </div>
+          <p>16-component research platform on RKE2, deployed by ArgoCD across 9 sync waves, with zero inbound ports and full observability.</p>
+        </li>
+        <li>
+          <div class="row">
+            <h3><a href="https://github.com/vityasyyy/skripsi">Thesis: Configuration Drift</a> <span class="meta">(in progress)</span></h3>
+            <span class="meta">Kubernetes · GitOps · Research</span>
+          </div>
+          <p>A controlled comparison of manual deployment and GitOps when Kubernetes configuration drifts.</p>
+        </li>
+        <li>
+          <div class="row">
+            <h3><a href="https://github.com/vityasyyy/cskg">Cybersecurity Knowledge Graph</a></h3>
+            <span class="meta">Python · Redis · SPARQL · Docker</span>
+          </div>
+          <p>Threat-intelligence pipeline that extracts entities from security RSS feeds with an LLM into a STIX 2.1 RDF graph, backed by Redis queues, Virtuoso SPARQL, and a FastAPI query API.</p>
+        </li>
+        <li>
+          <div class="row">
+            <h3><a href="https://github.com/vityasyyy/do-self-host">Homelab &amp; Self-Hosting</a></h3>
+            <span class="meta">Docker · Traefik · Prometheus · Terraform</span>
+          </div>
+          <p>Self-hosted Docker stack with Traefik, Grafana, and Prometheus, plus Terraform/Ansible VPS provisioning.</p>
+        </li>
+      </ul>
+    </section>
+
+    <section id="toolbox" aria-labelledby="toolbox-title">
+      <h2 id="toolbox-title">Toolbox</h2>
+      <dl class="kv">
+        <div class="kv-row">
+          <dt>Build</dt>
+          <dd>Go · Python · TypeScript</dd>
         </div>
-        <div class="status-item">
-          <dt>Writing</dt>
-          <dd>Kubernetes config drift thesis</dd>
+        <div class="kv-row">
+          <dt>Run</dt>
+          <dd>Docker · Kubernetes · ArgoCD · Terraform</dd>
         </div>
-        <div class="status-item">
-          <dt>Off-hours</dt>
-          <dd>Prog rock &amp; sci-fi</dd>
+        <div class="kv-row">
+          <dt>Watch</dt>
+          <dd>Prometheus · Grafana · Loki · OpenTelemetry</dd>
         </div>
       </dl>
-    </header>
+    </section>
 
-    <nav class="site-nav" aria-label="Sections">
-      <ul>
-        <li><a href="#about">About</a></li>
-        <li><a href="#education">Education</a></li>
-        <li><a href="#experience">Experience</a></li>
-        <li><a href="#projects">Projects</a></li>
-        <li><a href="#toolbox">Toolbox</a></li>
-        <li><a href="#contact">Contact</a></li>
-      </ul>
-    </nav>
-
-    <main id="main" tabindex="-1">
-      <section id="about" aria-labelledby="about-title">
-        <h2 id="about-title">About</h2>
-        <div class="prose">
-          <p>Based in Jakarta, finishing my Computer Science degree at Universitas Gadjah Mada. Most of my work sits between Go services and the infrastructure under them: event-driven pipelines, GitOps deployments, and Prometheus/Grafana monitoring. My thesis compares manual Kubernetes deployments with GitOps when cluster configuration drifts. Currently a software engineer intern at Xendit.</p>
-          <p>Outside work I listen to prog rock and watch sci-fi films. I like systems that stay boring in production.</p>
+    <section id="contact" aria-labelledby="contact-title">
+      <h2 id="contact-title">Contact</h2>
+      <dl class="kv">
+        <div class="kv-row">
+          <dt>Email</dt>
+          <dd><a href="mailto:vityasyyy@gmail.com">vityasyyy@gmail.com</a></dd>
         </div>
-      </section>
-
-      <section id="education" aria-labelledby="education-title">
-        <h2 id="education-title">Education</h2>
-        <div class="entry">
-          <div class="entry-head">
-            <h3>Universitas Gadjah Mada</h3>
-            <p class="meta">Aug 2023 – Expected 2027</p>
-          </div>
-          <p class="entry-sub">Bachelor of Computer Science · Yogyakarta, Indonesia · GPA 3.87 / 4.00</p>
-          <p class="entry-desc">Relevant coursework: Algorithms and Data Structures, Scalable Software Engineering, Cloud Computing, Cyber Security</p>
+        <div class="kv-row">
+          <dt>LinkedIn</dt>
+          <dd><a href="https://www.linkedin.com/in/vityasy">linkedin.com/in/vityasy</a></dd>
         </div>
-      </section>
+        <div class="kv-row">
+          <dt>GitHub</dt>
+          <dd><a href="https://github.com/vityasyyy">github.com/vityasyyy</a></dd>
+        </div>
+        <div class="kv-row">
+          <dt>CV</dt>
+          <dd><a href="/cv.pdf">cv.pdf</a> <span class="meta">(PDF, one page)</span></dd>
+        </div>
+        <div class="kv-row">
+          <dt>Spotify</dt>
+          <dd><a href="https://open.spotify.com/user/495khqm47x77jg4bn74amzu04">Spotify</a></dd>
+        </div>
+        <div class="kv-row">
+          <dt>Letterboxd</dt>
+          <dd><a href="https://letterboxd.com/vityasy/">Letterboxd</a></dd>
+        </div>
+      </dl>
+    </section>
+  </main>
 
-      <section id="experience" aria-labelledby="experience-title">
-        <h2 id="experience-title">Experience</h2>
-        <ol class="entry-list">
-          <li class="entry">
-            <div class="entry-head">
-              <h3>Software Engineer Intern<span class="sr-only"> at Xendit</span></h3>
-              <p class="meta">Sep 2026 – Present</p>
-            </div>
-            <p class="entry-sub">Xendit · Jakarta</p>
-          </li>
-          <li class="entry">
-            <div class="entry-head">
-              <h3>Software Engineer Intern<span class="sr-only"> at GDP Labs</span></h3>
-              <p class="meta">Feb – Jun 2026</p>
-            </div>
-            <p class="entry-sub">GDP Labs · Jakarta</p>
-            <p class="entry-desc">Multi-agent LLM workflows, a connectors SDK, and multi-tenant IAM provisioning.</p>
-          </li>
-          <li class="entry">
-            <div class="entry-head">
-              <h3>Backend Engineer<span class="sr-only"> at PT Satria Duta Raya</span></h3>
-              <p class="meta">Oct 2025 – Jan 2026</p>
-            </div>
-            <p class="entry-sub">PT Satria Duta Raya · Yogyakarta</p>
-            <p class="entry-desc">Go/Gin backend across six domains, a Redis Streams ranking pipeline, and Prometheus/Grafana observability.</p>
-          </li>
-          <li class="entry">
-            <div class="entry-head">
-              <h3>Backend Engineer<span class="sr-only"> at JOINMUN 2025</span></h3>
-              <p class="meta">Apr – Oct 2025</p>
-            </div>
-            <p class="entry-sub">JOINMUN 2025 · Yogyakarta</p>
-            <p class="entry-desc">Built the registration backend for 500+ concurrent users at 99.9% availability and cut manual staff work by 40%.</p>
-          </li>
-        </ol>
-      </section>
-
-      <section id="projects" aria-labelledby="projects-title">
-        <h2 id="projects-title">Projects</h2>
-        <ul class="entry-list">
-          <li class="entry">
-            <div class="entry-head">
-              <h3><a href="https://github.com/vityasyyy/invenio-rdm-gitops">InvenioRDM GitOps Infrastructure</a></h3>
-              <p class="meta">Kubernetes · ArgoCD · Cloudflare · Observability</p>
-            </div>
-            <p class="entry-desc">16-component research platform on RKE2, deployed by ArgoCD across 9 sync waves, with zero inbound ports and full observability.</p>
-          </li>
-          <li class="entry">
-            <div class="entry-head">
-              <h3><a href="https://github.com/vityasyyy/skripsi">Thesis: Configuration Drift</a> <span class="tag">in progress</span></h3>
-              <p class="meta">Kubernetes · GitOps · Research</p>
-            </div>
-            <p class="entry-desc">A controlled comparison of manual deployment and GitOps when Kubernetes configuration drifts.</p>
-          </li>
-          <li class="entry">
-            <div class="entry-head">
-              <h3><a href="https://github.com/vityasyyy/cskg">Cybersecurity Knowledge Graph</a></h3>
-              <p class="meta">Python · Redis · SPARQL · Docker</p>
-            </div>
-            <p class="entry-desc">Threat-intelligence pipeline that extracts entities from security RSS feeds with an LLM into a STIX 2.1 RDF graph, backed by Redis queues, Virtuoso SPARQL, and a FastAPI query API.</p>
-          </li>
-          <li class="entry">
-            <div class="entry-head">
-              <h3><a href="https://github.com/vityasyyy/do-self-host">Homelab &amp; Self-Hosting</a></h3>
-              <p class="meta">Docker · Traefik · Prometheus · Terraform</p>
-            </div>
-            <p class="entry-desc">Self-hosted Docker stack with Traefik, Grafana, and Prometheus, plus Terraform/Ansible VPS provisioning.</p>
-          </li>
-        </ul>
-      </section>
-
-      <section id="toolbox" aria-labelledby="toolbox-title">
-        <h2 id="toolbox-title">Toolbox</h2>
-        <dl class="kv-list">
-          <div class="kv-row">
-            <dt>Build</dt>
-            <dd>Go · Python · TypeScript</dd>
-          </div>
-          <div class="kv-row">
-            <dt>Run</dt>
-            <dd>Docker · Kubernetes · ArgoCD · Terraform</dd>
-          </div>
-          <div class="kv-row">
-            <dt>Watch</dt>
-            <dd>Prometheus · Grafana · Loki · OpenTelemetry</dd>
-          </div>
-        </dl>
-      </section>
-
-      <section id="contact" aria-labelledby="contact-title">
-        <h2 id="contact-title">Contact</h2>
-        <dl class="kv-list">
-          <div class="kv-row">
-            <dt>Email</dt>
-            <dd><a href="mailto:vityasyyy@gmail.com">vityasyyy@gmail.com</a></dd>
-          </div>
-          <div class="kv-row">
-            <dt>LinkedIn</dt>
-            <dd><a href="https://www.linkedin.com/in/vityasy">linkedin.com/in/vityasy</a></dd>
-          </div>
-          <div class="kv-row">
-            <dt>GitHub</dt>
-            <dd><a href="https://github.com/vityasyyy">github.com/vityasyyy</a></dd>
-          </div>
-          <div class="kv-row">
-            <dt>CV</dt>
-            <dd><a href="/cv.pdf">cv.pdf</a> <span class="meta">PDF, one page</span></dd>
-          </div>
-          <div class="kv-row">
-            <dt>Spotify</dt>
-            <dd><a href="https://open.spotify.com/user/495khqm47x77jg4bn74amzu04">Spotify</a></dd>
-          </div>
-          <div class="kv-row">
-            <dt>Letterboxd</dt>
-            <dd><a href="https://letterboxd.com/vityasy/">Letterboxd</a></dd>
-          </div>
-        </dl>
-      </section>
-    </main>
-
-    <footer class="site-footer">
-      <p>Last updated <time datetime="{{LAST_UPDATED}}">{{LAST_UPDATED}}</time></p>
-      <p><a href="https://github.com/vityasyyy/portfolio">View source</a></p>
-      <p><a href="#top">Back to top</a></p>
-    </footer>
-  </div>
+  <footer>
+    <p>Last updated <time datetime="{{LAST_UPDATED}}">{{LAST_UPDATED}}</time></p>
+    <p><a href="https://github.com/vityasyyy/portfolio">View source</a> · <a href="#top">Back to top</a></p>
+  </footer>
 </body>
 </html>

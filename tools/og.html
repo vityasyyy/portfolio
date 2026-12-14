@@ -10,35 +10,30 @@
       width: 1200px;
       height: 630px;
       margin: 0;
-      padding: 48px 56px;
+      padding: 56px 64px;
       overflow: hidden;
       background: #ffffff;
       color: #000000;
-      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-family: Georgia, "Times New Roman", Times, serif;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      border-top: 12px solid #000000;
     }
 
     .top {
       display: flex;
       justify-content: space-between;
       align-items: baseline;
-      padding-bottom: 18px;
-      border-bottom: 2px solid #000000;
+      padding-bottom: 16px;
+      border-bottom: 1px solid #000000;
       font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
       font-size: 20px;
-      letter-spacing: 0.04em;
-      text-transform: uppercase;
     }
 
     .domain {
-      display: inline-block;
-      padding: 4px 12px;
-      background: #000000;
-      color: #ffffff;
-      font-weight: 700;
+      color: #0000ee;
+      text-decoration: underline;
+      text-underline-offset: 4px;
     }
 
     .loc {
@@ -46,70 +41,37 @@
     }
 
     .hero {
-      padding: 28px 0;
+      padding: 24px 0;
     }
 
     h1 {
       margin: 0;
-      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
       font-size: 72px;
       font-weight: 700;
       line-height: 1.08;
-      letter-spacing: -0.03em;
-      text-transform: uppercase;
     }
 
     .role {
-      margin: 14px 0 0;
+      margin: 12px 0 0;
       font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
       font-size: 24px;
-      letter-spacing: 0.05em;
-      text-transform: uppercase;
       color: #444444;
     }
 
     .lede {
-      margin: 28px 0 0;
+      margin: 26px 0 0;
       max-width: 960px;
-      font-size: 30px;
+      font-size: 32px;
       line-height: 1.45;
     }
 
     .status {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      border-top: 2px solid #000000;
-      border-bottom: 2px solid #000000;
-      background: #ffffff;
+      margin: 0;
+      padding-top: 18px;
+      border-top: 1px solid #000000;
       font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
-    }
-
-    .cell {
-      padding: 16px 20px 16px 0;
-      border-right: 1px solid #000000;
-    }
-
-    .cell + .cell {
-      padding-left: 20px;
-    }
-
-    .cell:last-child {
-      border-right: 0;
-      padding-right: 0;
-    }
-
-    .label {
-      font-size: 14px;
-      font-weight: 700;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      color: #444444;
-    }
-
-    .val {
-      margin-top: 6px;
-      font-size: 18px;
-      line-height: 1.35;
+      font-size: 19px;
+      line-height: 1.5;
       color: #000000;
     }
   </style>
@@ -121,22 +83,9 @@
   </div>
   <div class="hero">
     <h1>Argya Vityasy</h1>
-    <p class="role">Backend &amp; Platform Engineer</p>
+    <p class="role">Backend &amp; Platform Engineer · Jakarta</p>
     <p class="lede">I build Go services and the Kubernetes infrastructure they run on.</p>
   </div>
-  <div class="status">
-    <div class="cell">
-      <div class="label">Currently</div>
-      <div class="val">Software Engineer Intern @ Xendit</div>
-    </div>
-    <div class="cell">
-      <div class="label">Writing</div>
-      <div class="val">Kubernetes config drift thesis</div>
-    </div>
-    <div class="cell">
-      <div class="label">Stack</div>
-      <div class="val">Go · Kubernetes · ArgoCD · Prometheus</div>
-    </div>
-  </div>
+  <p class="status"><b>Currently:</b> Software Engineer Intern @ Xendit · <b>Writing:</b> Kubernetes config drift thesis · <b>Off-hours:</b> Prog rock &amp; sci-fi</p>
 </body>
 </html>

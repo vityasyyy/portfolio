@@ -2,10 +2,11 @@
 
 Source for https://vityasy.me: a single hand-written HTML and CSS page with
 zero JavaScript, zero web fonts, zero trackers, and zero third-party runtime
-requests. The visual direction is white-only raw HTML brutalist: a single
-centered column on pure `#ffffff`, stark `#000000` rules and inverted section
-stamps, raw `#0000ee` links, and system monospace + system sans. Built to
-`dist/` and deployed to Cloudflare Pages with Wrangler.
+requests. The visual direction is ultra-minimal white-only HTML (RFC / Linux
+changelog density): a tight `720px` column on pure `#ffffff`, thin `1px` rules,
+classic serif body (`Georgia`) with system monospace metadata, and
+`color-scheme: only light`. Built to `dist/` and deployed to Cloudflare Pages
+with Wrangler.
 
 ## Local commands
 
@@ -34,33 +35,31 @@ downloaded after the build and before validation.
 
 ### Type
 
-Two system font stacks, zero font downloads:
+Two classic system font stacks, zero font downloads:
 
-- **Mono** — `ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace` for headings, nav, dates, tags, status strip, labels, and footer metadata.
-- **Sans** — `system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif` for body prose and descriptions.
+- **Serif** — `Georgia, "Times New Roman", Times, serif` for headings and body prose.
+- **Mono** — `ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace` for nav, dates, status, tech stack, labels, and footer metadata.
 
 ### Palette
 
-White-only high-contrast palette:
+White-only high-contrast palette (`color-scheme: only light`):
 
-| Token | Value | Use |
-|---|---|---|
-| `--bg` | `#ffffff` | Page background |
-| `--ink` | `#000000` | Text, primary rules, inverted section stamps |
-| `--muted` | `#444444` | Metadata, secondary labels |
-| `--rule-soft` | `#cccccc` | Row dividers |
-| `--link` | `#0000ee` | Links |
-| `--visited` | `#551a8b` | Visited links |
-| `--mark` | `#ffff00` | Text selection and primary CTA hover |
+| Value | Use |
+|---|---|
+| `#ffffff` | Page background |
+| `#000000` | Text, `1px` section rules, inverted link hover |
+| `#444444` | Metadata and labels |
+| `#d4d4d4` | Entry dividers |
+| `#0000ee` | Links |
+| `#551a8b` | Visited links |
 
 ### Layout
 
-Single centered column (`max-width: 760px`) following the CV order: About →
-Education → Experience → Projects → Toolbox → Contact. An inline section nav
-sits under the hero above `<main>` and wraps naturally on small viewports.
-Contact also carries the Spotify and Letterboxd links. Only real links are
-interactive; there are no soft shadows, rounded corners, or sticky bars (hero
-CTAs use hard `3px` offset shadows).
+Single `720px` column with tight vertical rhythm following the CV order: About →
+Education → Experience → Projects → Toolbox → Contact. Inline nav sits under the
+header between `1px` rules and wraps naturally on small viewports. Contact also
+carries Spotify and Letterboxd. Zero boxes, shadows, rounded corners, or sticky
+bars.
 
 ## Deploy
 
