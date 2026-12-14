@@ -23,14 +23,13 @@ Validation order locally: `make build && make cv && make validate`.
   embeds. System fonts only; assets are self-hosted.
 - Do not invent content or metrics. Xendit is title-only. No phone. Keep the
   copy in `index.html` factual.
-- Visual direction is brutalist technical-spec minimal: single centered column
-  (`760px` max-width), crisp `1px`/`2px` hairlines, zero border-radius, zero
-  shadows, inverted hover/focus blocks, and native light/dark mode via
-  `prefers-color-scheme`.
-- Palette (light / dark): page `#fafafa` / `#0f1115`; surface `#f0f0f0` /
-  `#171a21`; ink `#111111` / `#ededed`; muted `#525252` / `#a1a8b5`; soft rule
-  `#d4d4d4` / `#2b303b`; link `#0038ff` / `#7aa2ff`; visited `#5b21b6` /
-  `#c4b5fd`. Keep ≥ 4.5:1 contrast in both schemes.
+- Visual direction is white-only raw HTML brutalist: single centered column
+  (`760px` max-width), pure `#ffffff` ground, `#000000` ink and `2px` rules,
+  inverted black section stamps, raw `#0000ee` / `#551a8b` links, `#ffff00`
+  selection/primary hover accent, and hard `3px` offset CTA shadows.
+- Palette (light only): page `#ffffff`; ink `#000000`; muted `#444444`; soft
+  row rule `#cccccc`; link `#0000ee`; visited `#551a8b`; mark `#ffff00`. Keep
+  ≥ 4.5:1 contrast everywhere.
 - Two system font roles only, zero web fonts: system monospace (`ui-monospace`,
   `SFMono-Regular`, `Menlo`, `Monaco`, `Consolas`, `Liberation Mono`,
   `monospace`) for headings, nav, dates, tags, status strip, and metadata;
