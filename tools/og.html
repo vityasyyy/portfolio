@@ -4,144 +4,130 @@
   <meta charset="utf-8">
   <title>OG card source</title>
   <style>
-    @font-face {
-      font-family: "Comic OG";
-      font-style: normal;
-      font-weight: 400;
-      font-display: block;
-      src: url("../assets/fonts/comic-neue-latin-400-normal.woff2") format("woff2");
-    }
-
-    @font-face {
-      font-family: "Comic OG";
-      font-style: normal;
-      font-weight: 700;
-      font-display: block;
-      src: url("../assets/fonts/comic-neue-latin-700-normal.woff2") format("woff2");
-    }
-
     * { box-sizing: border-box; }
 
     body {
       width: 1200px;
       height: 630px;
       margin: 0;
-      padding: 26px;
+      padding: 48px 56px;
       overflow: hidden;
-      background-color: #fff4d6;
-      background-image:
-        radial-gradient(circle at 8px 12px, #ffd9e6 4px, transparent 4.8px),
-        radial-gradient(circle at 38px 42px, #c9ecec 3px, transparent 3.8px),
-        radial-gradient(circle at 56px 8px, #ffe9a8 2.6px, transparent 3.2px),
-        radial-gradient(circle at 18px 56px, #e7d7f5 2.6px, transparent 3.2px);
-      background-size: 72px 72px, 88px 88px, 60px 60px, 96px 96px;
-      color: #1a1a1a;
-      font-family: "Comic OG", "Comic Sans MS", cursive;
-    }
-
-    .window {
+      background: #fafafa;
+      color: #111111;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
       display: flex;
       flex-direction: column;
-      height: 100%;
-      padding: 3px;
-      border: 2px solid;
-      border-color: #fff #7a7a7a #7a7a7a #fff;
-      background: #d9d9d9;
-      box-shadow: 6px 6px 0 #c9b99a;
+      justify-content: space-between;
+      border-top: 10px solid #111111;
     }
 
-    .titlebar {
+    .top {
       display: flex;
-      align-items: center;
-      height: 40px;
-      padding: 0 12px;
-      border: 1px solid #1a1a1a;
-      background: #5b2a86;
-      color: #ffd23f;
-      font-size: 21px;
+      justify-content: space-between;
+      align-items: baseline;
+      padding-bottom: 18px;
+      border-bottom: 2px solid #111111;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+      font-size: 20px;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    .domain {
+      color: #0038ff;
       font-weight: 700;
+    }
+
+    .loc {
+      color: #525252;
     }
 
     .hero {
-      flex: 1;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      padding: 30px 42px 24px;
-      background-color: #5b2a86;
-      background-image:
-        radial-gradient(circle at 24px 20px, #ffd23f 2.6px, transparent 3.2px),
-        radial-gradient(circle at 70px 54px, #ff2e88 2.4px, transparent 3px),
-        radial-gradient(circle at 44px 86px, #8bd450 2.2px, transparent 2.8px),
-        radial-gradient(circle at 96px 30px, #fff 2px, transparent 2.6px);
-      background-size: 120px 120px, 132px 132px, 156px 156px, 84px 84px;
-      color: #fff;
+      padding: 28px 0;
     }
 
     h1 {
-      margin: 0 0 6px;
-      color: #ffd23f;
-      font-size: 68px;
+      margin: 0;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+      font-size: 72px;
       font-weight: 700;
-      line-height: 1.05;
-      text-shadow: 4px 4px 0 #ff2e88;
+      line-height: 1.08;
+      letter-spacing: -0.03em;
+      text-transform: uppercase;
     }
 
     .role {
-      margin: 0 0 20px;
-      color: #fff;
-      font-size: 23px;
-      font-weight: 700;
-      letter-spacing: 0.04em;
+      margin: 14px 0 0;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+      font-size: 24px;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: #525252;
     }
 
     .lede {
-      max-width: 900px;
-      margin: 0 0 14px;
-      font-size: 25px;
+      margin: 28px 0 0;
+      max-width: 960px;
+      font-size: 30px;
       line-height: 1.45;
     }
 
-    .meta {
-      margin: 0;
-      color: #ffe9a8;
-      font-family: "Courier New", monospace;
-      font-size: 18px;
-    }
-
-    .rainbow {
-      height: 10px;
-      border-top: 2px solid #1a1a1a;
-      border-bottom: 2px solid #1a1a1a;
-      background: linear-gradient(to right, #ff2e88 0 20%, #ffd23f 20% 40%, #8bd450 40% 60%, #007c7c 60% 80%, #5b2a86 80% 100%);
-    }
-
     .status {
-      margin: 0;
-      padding: 10px 16px;
-      border: 1px solid #1a1a1a;
-      border-top: 0;
-      background: #ffd23f;
-      color: #1a1a1a;
-      font-family: "Courier New", monospace;
-      font-size: 16px;
-      line-height: 1.4;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      border: 2px solid #111111;
+      background: #f0f0f0;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+    }
+
+    .cell {
+      padding: 16px 20px;
+      border-right: 1px solid #d4d4d4;
+    }
+
+    .cell:last-child {
+      border-right: 0;
+    }
+
+    .label {
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: #525252;
+    }
+
+    .val {
+      margin-top: 6px;
+      font-size: 18px;
+      line-height: 1.35;
+      color: #111111;
     }
   </style>
 </head>
 <body>
-  <div class="window">
-    <div class="titlebar">
-      <span>vityasy.me</span>
+  <div class="top">
+    <span class="domain">vityasy.me</span>
+    <span class="loc">Jakarta, Indonesia · CS @ UGM '27</span>
+  </div>
+  <div class="hero">
+    <h1>Argya Vityasy</h1>
+    <p class="role">Backend &amp; Platform Engineer</p>
+    <p class="lede">I build Go services and the Kubernetes infrastructure they run on.</p>
+  </div>
+  <div class="status">
+    <div class="cell">
+      <div class="label">Currently</div>
+      <div class="val">Software Engineer Intern @ Xendit</div>
     </div>
-    <div class="hero">
-      <h1>ARGYA VITYASY</h1>
-      <p class="role">BACKEND &amp; PLATFORM ENGINEER</p>
-      <p class="lede">I build Go services and the Kubernetes infrastructure they run on.</p>
-      <p class="meta">Jakarta, Indonesia · CS @ UGM '27</p>
+    <div class="cell">
+      <div class="label">Writing</div>
+      <div class="val">Kubernetes config drift thesis</div>
     </div>
-    <div class="rainbow"></div>
-    <p class="status"><b>CURRENTLY:</b> Software Engineer Intern @ Xendit · <b>WRITING:</b> Kubernetes config drift thesis · <b>LISTENING:</b> prog rock</p>
+    <div class="cell">
+      <div class="label">Stack</div>
+      <div class="val">Go · Kubernetes · ArgoCD · Prometheus</div>
+    </div>
   </div>
 </body>
 </html>

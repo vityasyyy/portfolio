@@ -1,10 +1,11 @@
 # portfolio
 
-Source for https://vityasy.me: a single hand-written page with zero JavaScript,
-zero trackers, and zero third-party runtime requests. The visual direction is a
-lean GeoCities/Yahoo!-directory homepage: cream confetti paper, silver bevels,
-colored section bars, and a full-width section directory bar. Built to `dist/`
-and deployed to Cloudflare Pages with Wrangler.
+Source for https://vityasy.me: a single hand-written HTML and CSS page with
+zero JavaScript, zero web fonts, zero trackers, and zero third-party runtime
+requests. The visual direction is brutalist technical-spec minimal: a single
+centered column, crisp `1px`/`2px` hairlines, system monospace + system sans,
+and native light/dark mode via `prefers-color-scheme`. Built to `dist/` and
+deployed to Cloudflare Pages with Wrangler.
 
 ## Local commands
 
@@ -22,7 +23,6 @@ downloaded after the build and before validation.
 ## Layout
 
 - `index.html`, `404.html`, `styles.css`: the site.
-- `assets/fonts/`: self-hosted Comic Neue 400/700 and Departure Mono 1.500, with both OFL licenses.
 - `assets/favicon-2026.svg`, `assets/favicon-32-2026.png`, `assets/og-2026.png`: icons and social card.
 - `tools/og.html`: source for the 1200×630 OG card. Not deployed.
 - `tools/favicon.html`: 256px render source for the 32px favicon. Not deployed.
@@ -34,58 +34,32 @@ downloaded after the build and before validation.
 
 ### Type
 
-Three families, in order of use:
+Two system font stacks, zero font downloads:
 
-- **Display** — Comic Sans MS / Comic Sans when installed, otherwise
-  self-hosted Comic Neue 400/700 declared with `local()` before the woff2. Used
-  for the name, section titles, project titles, role names, and the education
-  school/degree.
-- **Body** — Verdana, Geneva, Tahoma, sans-serif. Used for paragraphs, project
-  and experience descriptions, coursework, and links.
-- **Meta** — Departure Mono 1.500 (OFL, self-hosted, 22.5 KB). Used for nav
-  labels, SECTIONS, dates, tags, the status strip, `CURRENT`,
-  `in progress`, GPA, metadata, and the footer timestamp. Its license is
-  `assets/fonts/OFL-departure-mono.txt`.
-
-The index preloads all three fonts. The 404 uses the same hierarchy without the
-Departure Mono preload. Courier New remains only as the mono fallback.
+- **Mono** — `ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace` for headings, nav, dates, tags, status strip, labels, and footer metadata.
+- **Sans** — `system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif` for body prose and descriptions.
 
 ### Palette
 
-| Token | Value | Use |
-|---|---|---|
-| Cream | `#fff4d6` | Page, confetti tile |
-| Paper | `#ffffff` | Panels, cards |
-| Sand | `#f6e7c8` | Project cards |
-| Silver | `#d9d9d9` | Bevels, buttons |
-| Ink | `#1a1a1a` | Body text, borders |
-| Muted | `#5a4a3a` | Metadata |
-| Link | `#0000ee` | Links |
-| Visited | `#6a1b9a` | Visited links |
-| Hover | `#c2185b` | White-on-magenta hover |
-| Purple | `#5b2a86` | Header, Projects title bar |
-| Blue | `#1f4ea8` | Education title bar |
-| Teal | `#007c7c` | Experience title bar |
-| Orange | `#ff7a00` | About title bar |
-| Magenta | `#ff2e88` | Accents, name shadow, pattern |
-| Deep magenta | `#d6006e` | Contact title bar |
-| Yellow | `#ffd23f` | Name, status strip, Toolbox title bar |
-| Lime | `#8bd450` | Confetti, rainbow rule |
+Auto light and dark via `prefers-color-scheme`:
 
-Body copy is 16–17px; section titles are 28px; metadata is 12–13px Departure
-Mono. Hover uses `#c2185b` rather than the brighter accent magenta so white text
-keeps 4.5:1 contrast.
+| Token | Light | Dark | Use |
+|---|---|---|---|
+| `--bg` | `#fafafa` | `#0f1115` | Page background |
+| `--surface` | `#f0f0f0` | `#171a21` | Status grid, tags |
+| `--ink` | `#111111` | `#ededed` | Body text, primary rules |
+| `--muted` | `#525252` | `#a1a8b5` | Metadata, secondary labels |
+| `--rule-soft` | `#d4d4d4` | `#2b303b` | Row dividers |
+| `--accent` | `#0038ff` | `#7aa2ff` | Links |
+| `--accent-visited` | `#5b21b6` | `#c4b5fd` | Visited links |
 
 ### Layout
 
-The page follows the CV order: About → Education → Experience → Projects →
-Toolbox → Contact. A full-width SECTIONS directory bar sits under the hero at
-every width, above `<main>`: six columns above 860px, three at 860px and below,
-and two at 400px and below. Content spans the full wrap; there is no side rail,
-and the bar is not sticky. Contact also carries the Spotify and Letterboxd
-links. The project grid is two columns until 700px, then one. The header
-carries a CSS confetti pattern and a thick rainbow rule. Tags are plain labels;
-only real links and the three hero CTAs are interactive.
+Single centered column (`max-width: 760px`) following the CV order: About →
+Education → Experience → Projects → Toolbox → Contact. An inline section nav
+sits under the hero above `<main>` and wraps naturally on small viewports.
+Contact also carries the Spotify and Letterboxd links. Only real links are
+interactive; there are no shadows, rounded corners, or sticky bars.
 
 ## Deploy
 
@@ -151,16 +125,12 @@ locally, run `make cv` after `make build`.
 
 ## Assets
 
-Fonts are Comic Neue 400/700 from Fontsource, licensed under the SIL Open Font
-License 1.1 (`assets/fonts/OFL.txt`), and Departure Mono 1.500 by Helena Zhang
-(`assets/fonts/OFL-departure-mono.txt`). The index preloads all three fonts; the
-site total stays under the Lighthouse 100 KB budget. Regenerate the social card
-after changing its source:
+Regenerate the social card after changing `tools/og.html`:
 
 ```sh
 python3 -m http.server 8000 &
 "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" \
-  --headless=new --disable-gpu --hide-scrollbars --virtual-time-budget=5000 \
+  --headless=new --disable-gpu --hide-scrollbars --virtual-time-budget=2000 \
   --force-device-scale-factor=1 --screenshot=assets/og-2026.png \
   --window-size=1200,630 \
   http://127.0.0.1:8000/tools/og.html

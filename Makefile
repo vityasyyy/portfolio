@@ -12,7 +12,7 @@ all: build
 
 build:
 	rm -rf $(DIST)
-	mkdir -p $(DIST)/assets/fonts
+	mkdir -p $(DIST)/assets
 	cp index.html 404.html styles.css robots.txt sitemap.xml _headers $(DIST)/
 	cp -R assets/. $(DIST)/assets/
 	@for f in $(DIST)/index.html $(DIST)/404.html $(DIST)/sitemap.xml; do \
