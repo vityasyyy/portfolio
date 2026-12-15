@@ -1,8 +1,8 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
   <title>Argya Vityasy</title>
-  <rect width="64" height="64" fill="#111111"/>
-  <rect x="3" y="3" width="58" height="58" fill="none" stroke="#fafafa" stroke-width="2"/>
-  <rect x="4" y="55" width="56" height="5" fill="#0038ff"/>
-  <path d="M13 44 L21 17 L29 44 M15.5 36 H26.5" fill="none" stroke="#fafafa" stroke-width="4.5" stroke-linecap="square" stroke-linejoin="miter"/>
-  <path d="M35 17 L43 44 L51 17" fill="none" stroke="#fafafa" stroke-width="4.5" stroke-linecap="square" stroke-linejoin="miter"/>
+  <rect width="64" height="64" fill="#000000"/>
+  <rect x="3" y="3" width="58" height="58" fill="none" stroke="#ffffff" stroke-width="2"/>
+  <rect x="4" y="55" width="56" height="5" fill="#0000ee"/>
+  <path d="M13 44 L21 17 L29 44 M15.5 36 H26.5" fill="none" stroke="#ffffff" stroke-width="4.5" stroke-linecap="square" stroke-linejoin="miter"/>
+  <path d="M35 17 L43 44 L51 17" fill="none" stroke="#ffffff" stroke-width="4.5" stroke-linecap="square" stroke-linejoin="miter"/>
 </svg>

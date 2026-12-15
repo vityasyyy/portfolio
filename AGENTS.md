@@ -48,10 +48,15 @@ Validation order locally: `make build && make cv && make validate`.
 - The CSP in `_headers` is strict. Any inline style or script breaks it, and
   `make validate` fails on both.
 - `LAST_UPDATED` and `ASSET_VERSION` are build placeholders. Keep
-  `LAST_UPDATED` in `index.html`, `404.html`, and `sitemap.xml`, and
-  `ASSET_VERSION` on the `/styles.css?v={{ASSET_VERSION}}` link in `index.html`
-  and `404.html`; `make build` replaces them with the last commit date and
-  short commit SHA so browsers do not hold stale CSS across deploys.
+  `LAST_UPDATED` in `index.html`, `404.html`, and `sitemap.xml`; keep
+  `ASSET_VERSION` on `/styles.css?v={{ASSET_VERSION}}` and favicons in both
+  `index.html` and `404.html`, and on `og:image`/`twitter:image` in
+  `index.html`. `make build` replaces them with the last commit date and short
+  commit SHA so browsers and social scrapers do not hold stale assets across
+  deploys.
+- Structured SEO uses HTML Microdata (`schema.org/Person`) on `index.html`
+  instead of JSON-LD `<script>` so the zero-script CSP and `check-links.py`
+  policy stay intact. Keep `rel="me"` on personal profile links.
 - `assets/og-2026.png` is generated from `tools/og.html`; the favicon PNG is
   generated from `tools/favicon.html` over `assets/favicon-2026.svg`. `tools/`
   is not deployed.
