@@ -84,6 +84,8 @@
             <span class="meta">Sep 2026 – Present</span>
           </div>
           <p class="entry-sub">Xendit · Jakarta</p>
+          <p class="prose">Shipped a <b>revenue-pipeline platform</b> (<b>200+ merged PRs</b>): a <b>21-endpoint OpenAPI 3.1 Go API</b> (20–60 ms, <b>90%+ test coverage</b>), a <b>9-route React/TypeScript UI</b> (<b>40% smaller initial shell</b>, 960+ unit and ~95 Playwright e2e tests), OIDC role-scoped access, and scheduled BigQuery-to-Postgres snapshots deployed to <b>Kubernetes/EKS</b> via Argo CD with Terraform-managed AWS infrastructure.</p>
+          <p class="prose">Built <b>4 read-only Express endpoints</b> and a support-sidebar workflow enabling <b>one-click single and 50-reference bulk payment checks</b> across <b>11 channels</b> with PDF/image/CSV extraction, PII redaction, and <b>5,000+ automated tests</b> (<b>94%+ API branch coverage</b>); also hardened daily <b>Airflow/BigQuery</b> analytics across <b>7 brands</b> (2,600+ taxonomy rows, 240+ tests), cutting staging load jobs <b>3x per flush</b> to eliminate 429 rate-limit failures and unblock a <b>4-month backfill</b>.</p>
         </li>
         <li>
           <div class="entry-head">
@@ -91,7 +93,7 @@
             <span class="meta">Feb – Jun 2026</span>
           </div>
           <p class="entry-sub">GDP Labs · Jakarta</p>
-          <p class="prose">Multi-agent LLM workflows, a connectors SDK, and multi-tenant IAM provisioning.</p>
+          <p class="prose">Deployed <b>multi-agent LLM workflows</b> across <b>5+ production client projects</b> (<b>8 specialized agents</b> with tool execution and provider fallback), unified <b>5+ external tools</b> into a reusable connectors SDK, automated compliance reporting with <b>100% unit-test coverage</b> on core retrieval modules, and re-architected multi-tenant IAM provisioning around transactional persistence.</p>
         </li>
         <li>
           <div class="entry-head">
@@ -99,7 +101,7 @@
             <span class="meta">Oct 2025 – Jan 2026</span>
           </div>
           <p class="entry-sub">PT Satria Duta Raya · Yogyakarta</p>
-          <p class="prose">Go/Gin backend across six domains, a Redis Streams ranking pipeline, and Prometheus/Grafana observability.</p>
+          <p class="prose">Architected a <b>Go/Gin backend across 6 business domains</b> with clear service and persistence boundaries, built an idempotent <b>Redis Streams</b> recommendation pipeline with retry backoff and failure isolation, and instrumented APIs and workers with <b>Prometheus and Grafana</b> dashboards and alerts.</p>
         </li>
         <li>
           <div class="entry-head">
@@ -107,7 +109,7 @@
             <span class="meta">Apr – Oct 2025</span>
           </div>
           <p class="entry-sub">JOINMUN 2025 · Yogyakarta</p>
-          <p class="prose">Built the registration backend for 500+ concurrent users at 99.9% availability and cut manual staff work by 40%.</p>
+          <p class="prose">Scaled the registration backend to <b>500+ concurrent users</b> at <b>99.9% availability</b> via connection-pool and query tuning, and cut manual staff workload by <b>40%</b> with a role-based verification dashboard.</p>
         </li>
       </ol>
     </section>
@@ -120,28 +122,28 @@
             <h3><a href="https://github.com/vityasyyy/invenio-rdm-gitops">InvenioRDM GitOps Infrastructure</a></h3>
             <span class="meta">Kubernetes · ArgoCD · Cloudflare · Observability</span>
           </div>
-          <p class="prose">16-component research platform on RKE2, deployed by ArgoCD across 9 sync waves, with zero inbound ports and full observability.</p>
+          <p class="prose">Deployed a <b>17-component</b> research data platform on RKE2 Kubernetes across <b>10 Argo CD sync waves</b>, eliminating <b>all inbound firewall ports</b> via Cloudflare Tunnel, default-deny NetworkPolicies, Sealed Secrets, and restricted Pod Security Admission, backed by Prometheus/Grafana/Loki observability and Velero/CNPG backups.</p>
         </li>
         <li>
           <div class="entry-head">
-            <h3><a href="https://github.com/vityasyyy/skripsi">Thesis: Configuration Drift</a> <span class="meta">(in progress)</span></h3>
-            <span class="meta">Kubernetes · GitOps · Research</span>
+            <h3><a href="https://github.com/vityasyyy/skripsi">Thesis: GitOps vs. Imperative Drift Reconciliation</a></h3>
+            <span class="meta">Kubernetes · ArgoCD · Research</span>
           </div>
-          <p class="prose">A controlled comparison of manual deployment and GitOps when Kubernetes configuration drifts.</p>
+          <p class="prose">Evaluates whether GitOps is overengineering versus its declarative automation potential on a production-like InvenioRDM cluster: <b>55 LOC YAML vs. 834 LOC Python</b> (15x smaller reconciliation code surface), <b>5/5 vs. 0/5</b> manifest-evolution drift coverage without manual script updates, <b>~0.23 CPU cores / ~700 MiB RAM</b> Argo CD control-plane footprint, and Sync Waves rollback verification.</p>
         </li>
         <li>
           <div class="entry-head">
             <h3><a href="https://github.com/vityasyyy/cskg">Cybersecurity Knowledge Graph</a></h3>
             <span class="meta">Python · Redis · SPARQL · Docker</span>
           </div>
-          <p class="prose">Threat-intelligence pipeline that extracts entities from security RSS feeds with an LLM into a STIX 2.1 RDF graph, backed by Redis queues, Virtuoso SPARQL, and a FastAPI query API.</p>
+          <p class="prose"><b>7-container Docker pipeline</b> that ingests <b>4 security RSS feeds</b>, extracts threat entities with an LLM into a STIX 2.1 RDF graph, and serves queries via Redis queues, Virtuoso SPARQL, and a FastAPI API.</p>
         </li>
         <li>
           <div class="entry-head">
             <h3><a href="https://github.com/vityasyyy/do-self-host">Homelab &amp; Self-Hosting</a></h3>
             <span class="meta">Docker · Traefik · Prometheus · Terraform</span>
           </div>
-          <p class="prose">Self-hosted Docker stack with Traefik, Grafana, and Prometheus, plus Terraform/Ansible VPS provisioning.</p>
+          <p class="prose">Self-hosted Docker stack with Traefik reverse proxy, Grafana, and Prometheus, plus Terraform and Ansible VPS provisioning.</p>
         </li>
       </ul>
     </section>
@@ -151,15 +153,19 @@
       <dl class="kv">
         <div class="kv-row">
           <dt>Build</dt>
-          <dd><span itemprop="knowsAbout">Go</span> · <span itemprop="knowsAbout">Python</span> · <span itemprop="knowsAbout">TypeScript</span></dd>
+          <dd><span itemprop="knowsAbout">Go</span> · <span itemprop="knowsAbout">TypeScript</span> · <span itemprop="knowsAbout">Python</span> · <span itemprop="knowsAbout">SQL</span></dd>
+        </div>
+        <div class="kv-row">
+          <dt>Data</dt>
+          <dd><span itemprop="knowsAbout">PostgreSQL</span> · <span itemprop="knowsAbout">Redis Streams</span> · <span itemprop="knowsAbout">Kafka</span> · <span itemprop="knowsAbout">BigQuery</span> · <span itemprop="knowsAbout">Airflow</span></dd>
         </div>
         <div class="kv-row">
           <dt>Run</dt>
-          <dd><span itemprop="knowsAbout">Docker</span> · <span itemprop="knowsAbout">Kubernetes</span> · <span itemprop="knowsAbout">ArgoCD</span> · <span itemprop="knowsAbout">Terraform</span></dd>
+          <dd><span itemprop="knowsAbout">Docker</span> · <span itemprop="knowsAbout">Kubernetes</span> · <span itemprop="knowsAbout">ArgoCD</span> · <span itemprop="knowsAbout">Terraform</span> · <span itemprop="knowsAbout">AWS</span> · <span itemprop="knowsAbout">GCP</span></dd>
         </div>
         <div class="kv-row">
           <dt>Watch</dt>
-          <dd><span itemprop="knowsAbout">Prometheus</span> · <span itemprop="knowsAbout">Grafana</span> · <span itemprop="knowsAbout">Loki</span> · <span itemprop="knowsAbout">OpenTelemetry</span></dd>
+          <dd><span itemprop="knowsAbout">Prometheus</span> · <span itemprop="knowsAbout">Grafana</span> · <span itemprop="knowsAbout">Loki</span> · <span itemprop="knowsAbout">OpenTelemetry</span> · <span itemprop="knowsAbout">Playwright</span></dd>
         </div>
       </dl>
     </section>
