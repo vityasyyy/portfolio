@@ -21,8 +21,9 @@ Validation order locally: `make build && make cv && make validate`.
   bundler, and no runtime dependencies.
 - No external runtime requests: no CDN, web fonts, analytics, cookies, or
   embeds. System fonts only; assets are self-hosted.
-- Do not invent content or metrics. Xendit is title-only. No phone. Keep the
-  copy in `index.html` factual.
+- Do not invent content or metrics. Keep Xendit descriptions generic and
+  CV-safe (no internal codenames, secrets, or confidential figures). No phone.
+  Keep the copy in `index.html` factual.
 - Visual direction is full-width white-only minimal HTML: left-aligned full
   viewport (`24px 32px 48px` desktop padding, `16px 18px 32px` mobile), pure
   `#ffffff` ground, `#000000` ink and full-width `1px` rules, native bulleted
